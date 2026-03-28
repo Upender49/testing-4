@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import {ChatSidebar} from './ChatSidebar';
+import { ChatSidebar } from './ChatSidebar';
 import { ChatArea } from './ChatArea';
-import {ChatProfile} from './ChatProfile'; 
-import {ImageModal} from './ImageModal';
-import {ForwardModal} from './ForwardModal';
+import { ChatProfile } from './ChatProfile'; 
+import { ImageModal } from './ImageModal';
+import { ForwardModal } from './ForwardModal';
 
 const initialChats = [
   { id: 1, name: "Alexander Pierce", message: "Check this new workspace setup!", time: "Thursday", unread: 0, pinned: true, isGroup: false, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex", status: "read", isFavorite: false, isImportant: false },
@@ -47,16 +47,17 @@ const initialMessages = {
 };
 
 export function MainApp() {
-  const [chats, setChats] = useState(initialChats);
-  const [messages, setMessages] = useState(initialMessages); 
-  const [activeChatId, setActiveChatId] = useState(null);
-  
-  const [isInfoOpen, setIsInfoOpen] = useState(false);
-  const [fullscreenImage, setFullscreenImage] = useState(null);
-  const [forwardMessage, setForwardMessage] = useState(null);
-  const [replyingTo, setReplyingTo] = useState(null);
+  const [state, setState] = useState({
+    chats: initialChats,
+    messages: initialMessages,
+    activeChatId: null,
+    isInfoOpen: false,
+    fullscreenImage: null,
+    forwardMessage: null,
+    replyingTo: null,
+    sidebarWidth: 340
+  });
 
-  const [sidebarWidth, setSidebarWidth] = useState(340);
   const isResizing = useRef(false);
 
   const startResizing = useCallback(() => {
@@ -79,7 +80,7 @@ export function MainApp() {
       if (newWidth < 250) newWidth = 250; 
       if (newWidth > maxAllowedWidth) newWidth = maxAllowedWidth; 
       
-      setSidebarWidth(newWidth);
+      setState(prev => ({ ...prev, sidebarWidth: newWidth }));
     }
   }, []);
 
@@ -92,8 +93,8 @@ export function MainApp() {
     };
   }, [resize, stopResizing]);
 
-  const displayChats = chats.map(chat => {
-    const chatMsgs = messages[chat.id] || [];
+  const displayChats = state.chats.map(chat => {
+    const chatMsgs = state.messages[chat.id] || [];
     const lastMsg = chatMsgs.length > 0 ? chatMsgs[chatMsgs.length - 1] : null;
     let previewText = "Let's start the conversation";
     if (lastMsg) {
@@ -106,72 +107,89 @@ export function MainApp() {
     return { ...chat, message: previewText, time: lastMsg ? lastMsg.time : '' };
   });
 
-  const activeChat = displayChats.find(c => c.id === activeChatId);
+  const activeChat = displayChats.find(c => c.id === state.activeChatId);
 
-  const handleSelectChat = (id) => setActiveChatId(id);
-  const toggleInfoPanel = () => setIsInfoOpen(!isInfoOpen);
+  const handleSelectChat = (id) => setState(prev => ({ ...prev, activeChatId: id }));
+  const toggleInfoPanel = () => setState(prev => ({ ...prev, isInfoOpen: !prev.isInfoOpen }));
   
-  const handleToggleFavorite = (id) => setChats(chats.map(chat => chat.id === id ? { ...chat, isFavorite: !chat.isFavorite } : chat));
-  const handleToggleImportant = (id) => setChats(chats.map(chat => chat.id === id ? { ...chat, isImportant: !chat.isImportant } : chat));
+  const handleToggleFavorite = (id) => setState(prev => ({ ...prev, chats: prev.chats.map(chat => chat.id === id ? { ...chat, isFavorite: !chat.isFavorite } : chat) }));
+  const handleToggleImportant = (id) => setState(prev => ({ ...prev, chats: prev.chats.map(chat => chat.id === id ? { ...chat, isImportant: !chat.isImportant } : chat) }));
 
   const handleSendMessage = (text, media = null) => {
     if (!text.trim() && !media) return; 
     const timeString = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
-    const newMessage = { type: 'out', content: text, time: timeString, status: 'sent', ...(media && media), replyTo: replyingTo };
-    setMessages(prev => ({ ...prev, [activeChatId]: [...(prev[activeChatId] || []), newMessage] }));
-    setReplyingTo(null); 
+    
+    setState(prev => {
+        const newMessage = { type: 'out', content: text, time: timeString, status: 'sent', ...(media && media), replyTo: prev.replyingTo };
+        return {
+            ...prev,
+            messages: { ...prev.messages, [prev.activeChatId]: [...(prev.messages[prev.activeChatId] || []), newMessage] },
+            replyingTo: null
+        };
+    });
   };
 
   const handleDeleteSpecificMessage = (index) => {
-    setMessages(prev => {
-      const updatedChat = [...(prev[activeChatId] || [])];
+    setState(prev => {
+      const updatedChat = [...(prev.messages[prev.activeChatId] || [])];
       updatedChat.splice(index, 1); 
-      return { ...prev, [activeChatId]: updatedChat };
+      return { ...prev, messages: { ...prev.messages, [prev.activeChatId]: updatedChat } };
     });
   };
 
   const handleAddReaction = (index, emoji) => {
-    setMessages(prev => {
-      const updatedChat = [...(prev[activeChatId] || [])];
+    setState(prev => {
+      const updatedChat = [...(prev.messages[prev.activeChatId] || [])];
       const msg = { ...updatedChat[index] };
       msg.reactions = msg.reactions || [];
       if (!msg.reactions.includes(emoji)) msg.reactions.push(emoji); 
       updatedChat[index] = msg;
-      return { ...prev, [activeChatId]: updatedChat };
+      return { ...prev, messages: { ...prev.messages, [prev.activeChatId]: updatedChat } };
     });
   };
 
   const handleConfirmForward = (targetChatIds) => {
-    if (!forwardMessage || targetChatIds.length === 0) return;
-    const timeString = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
-    const newMessage = { ...forwardMessage, type: 'out', time: timeString, status: 'sent' };
-    setMessages(prev => {
-      const updatedMessages = { ...prev };
-      targetChatIds.forEach(id => { updatedMessages[id] = [...(updatedMessages[id] || []), newMessage]; });
-      return updatedMessages;
+    setState(prev => {
+        if (!prev.forwardMessage || targetChatIds.length === 0) return prev;
+        const timeString = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+        const newMessage = { ...prev.forwardMessage, type: 'out', time: timeString, status: 'sent' };
+        const updatedMessages = { ...prev.messages };
+        targetChatIds.forEach(id => { updatedMessages[id] = [...(updatedMessages[id] || []), newMessage]; });
+        return {
+            ...prev,
+            messages: updatedMessages,
+            forwardMessage: null
+        };
     });
-    setForwardMessage(null); 
   };
 
   const handleClearChat = (id) => {
     if (window.confirm("Are you sure you want to clear all messages?")) {
-      setMessages(prev => ({ ...prev, [id]: [] }));
+      setState(prev => ({ ...prev, messages: { ...prev.messages, [id]: [] } }));
     }
   };
   
   const handleDeleteChat = (id) => {
     if (window.confirm("Are you sure you want to delete this chat?")) {
-      setChats(prev => prev.filter(chat => chat.id !== id));
-      if (activeChatId === id) { setActiveChatId(null); setIsInfoOpen(false); }
+      setState(prev => {
+          const newActiveChatId = prev.activeChatId === id ? null : prev.activeChatId;
+          const newIsInfoOpen = prev.activeChatId === id ? false : prev.isInfoOpen;
+          return {
+              ...prev,
+              chats: prev.chats.filter(chat => chat.id !== id),
+              activeChatId: newActiveChatId,
+              isInfoOpen: newIsInfoOpen
+          };
+      });
     }
   };
 
   return (
     <div className="flex h-screen w-screen bg-[#f1f5f9] text-[#1e293b] overflow-hidden antialiased font-['Inter']">
       
-      <div style={{ width: sidebarWidth, minWidth: 250, maxWidth: '50vw' }} className="h-full shrink-0 flex flex-col z-10 max-md:w-full! max-md:fixed max-md:inset-0 max-md:z-50">
+      <div style={{ width: state.sidebarWidth, minWidth: 250, maxWidth: '50vw' }} className="h-full shrink-0 flex flex-col z-10 max-md:w-full! max-md:fixed max-md:inset-0 max-md:z-50">
         <ChatSidebar 
-          chats={displayChats} activeChatId={activeChatId} onSelectChat={handleSelectChat} 
+          chats={displayChats} activeChatId={state.activeChatId} onSelectChat={handleSelectChat} 
           onToggleFavorite={handleToggleFavorite} onToggleImportant={handleToggleImportant}
           onClearChat={handleClearChat} onDeleteChat={handleDeleteChat}
         />
@@ -184,25 +202,25 @@ export function MainApp() {
       
       <div className="relative flex-1 flex overflow-hidden">
         <ChatArea 
-          activeChat={activeChat} messages={messages[activeChatId] || []} 
-          onSendMessage={handleSendMessage} onToggleInfo={toggleInfoPanel} onBack={() => setActiveChatId(null)} 
-          onImageClick={(url) => setFullscreenImage(url)} onForwardClick={(msg) => setForwardMessage(msg)}
-          replyingTo={replyingTo} onSetReply={setReplyingTo} onDeleteMessage={handleDeleteSpecificMessage} onAddReaction={handleAddReaction}
-          onToggleFavorite={() => handleToggleFavorite(activeChatId)} onToggleImportant={() => handleToggleImportant(activeChatId)}
-          onClearChat={() => handleClearChat(activeChatId)} onDeleteChat={() => handleDeleteChat(activeChatId)}
+          activeChat={activeChat} messages={state.messages[state.activeChatId] || []} 
+          onSendMessage={handleSendMessage} onToggleInfo={toggleInfoPanel} onBack={() => setState(prev => ({ ...prev, activeChatId: null }))} 
+          onImageClick={(url) => setState(prev => ({ ...prev, fullscreenImage: url }))} onForwardClick={(msg) => setState(prev => ({ ...prev, forwardMessage: msg }))}
+          replyingTo={state.replyingTo} onSetReply={(msg) => setState(prev => ({ ...prev, replyingTo: msg }))} onDeleteMessage={handleDeleteSpecificMessage} onAddReaction={handleAddReaction}
+          onToggleFavorite={() => handleToggleFavorite(state.activeChatId)} onToggleImportant={() => handleToggleImportant(state.activeChatId)}
+          onClearChat={() => handleClearChat(state.activeChatId)} onDeleteChat={() => handleDeleteChat(state.activeChatId)}
         />
 
-        {isInfoOpen && activeChat && (
+        {state.isInfoOpen && activeChat && (
           <ChatProfile 
-            activeChat={activeChat} messages={messages[activeChatId] || []} onClose={() => setIsInfoOpen(false)} 
+            activeChat={activeChat} messages={state.messages[state.activeChatId] || []} onClose={() => setState(prev => ({ ...prev, isInfoOpen: false }))} 
             onToggleFavorite={handleToggleFavorite} onToggleImportant={handleToggleImportant} 
-            onClearChat={handleClearChat} onDeleteChat={handleDeleteChat} onImageClick={(url) => setFullscreenImage(url)} 
+            onClearChat={handleClearChat} onDeleteChat={handleDeleteChat} onImageClick={(url) => setState(prev => ({ ...prev, fullscreenImage: url }))} 
           />
         )}
       </div>
 
-      {forwardMessage && <ForwardModal chats={displayChats} onClose={() => setForwardMessage(null)} onForward={handleConfirmForward} />}
-      {fullscreenImage && <ImageModal imageUrl={fullscreenImage} onClose={() => setFullscreenImage(null)} />}
+      {state.forwardMessage && <ForwardModal chats={displayChats} onClose={() => setState(prev => ({ ...prev, forwardMessage: null }))} onForward={handleConfirmForward} />}
+      {state.fullscreenImage && <ImageModal imageUrl={state.fullscreenImage} onClose={() => setState(prev => ({ ...prev, fullscreenImage: null }))} />}
     </div>
   );
 }

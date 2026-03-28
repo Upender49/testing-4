@@ -19,8 +19,11 @@ export function MessageBubble({
   onDeleteClick,
   onReactionClick,
 }) {
-  const [copied, setCopied] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [state, setState] = useState({
+    copied: false,
+    menuOpen: false
+  });
+  
   const menuRef = useRef(null);
 
   const isOut = msg.type === "out";
@@ -29,17 +32,18 @@ export function MessageBubble({
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target))
-        setMenuOpen(false);
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setState(prev => ({ ...prev, menuOpen: false }));
+      }
     };
-    if (menuOpen) document.addEventListener("mousedown", handleClickOutside);
+    if (state.menuOpen) document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [menuOpen]);
+  }, [state.menuOpen]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(msg.content || "");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setState(prev => ({ ...prev, copied: true }));
+    setTimeout(() => setState(prev => ({ ...prev, copied: false })), 2000);
   };
 
   const handleDownloadMedia = () => {
@@ -87,18 +91,18 @@ export function MessageBubble({
           </span>
         )}
 
-        <div className={bubbleClass} onMouseLeave={() => !menuOpen}>
+        <div className={bubbleClass} onMouseLeave={() => !state.menuOpen}>
           <button
             onClick={(e) => {
               e.stopPropagation();
-              setMenuOpen(!menuOpen);
+              setState(prev => ({ ...prev, menuOpen: !prev.menuOpen }));
             }}
-            className={`absolute top-1 ${isOut ? "left-1" : "right-1"} p-1 bg-white/90 backdrop-blur-md rounded-full shadow-sm text-slate-500 hover:text-slate-800 z-10 transition-opacity outline-none ${menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+            className={`absolute top-1 ${isOut ? "left-1" : "right-1"} p-1 bg-white/90 backdrop-blur-md rounded-full shadow-sm text-slate-500 hover:text-slate-800 z-10 transition-opacity outline-none ${state.menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
           >
             <ChevronDown className="w-4 h-4" />
           </button>
 
-          {menuOpen && (
+          {state.menuOpen && (
             <div
               ref={menuRef}
               className={`absolute top-8 ${isOut ? "right-full mr-2" : "left-full ml-2"} bg-white border border-slate-200 shadow-xl rounded-xl z-100 w-52 flex flex-col overflow-hidden animate-[fadeIn_0.1s_ease-out]`}
@@ -110,7 +114,7 @@ export function MessageBubble({
                     onClick={(e) => {
                       e.stopPropagation();
                       onReactionClick(emoji);
-                      setMenuOpen(false);
+                      setState(prev => ({ ...prev, menuOpen: false }));
                     }}
                     className="text-lg hover:scale-125 transition-transform outline-none leading-none"
                   >
@@ -123,7 +127,7 @@ export function MessageBubble({
                   onClick={(e) => {
                     e.stopPropagation();
                     onReplyClick();
-                    setMenuOpen(false);
+                    setState(prev => ({ ...prev, menuOpen: false }));
                   }}
                   className="flex items-center gap-3 px-4 py-2 hover:bg-slate-100 text-slate-700 text-[14px] outline-none"
                 >
@@ -134,7 +138,7 @@ export function MessageBubble({
                     onClick={(e) => {
                       e.stopPropagation();
                       handleCopy();
-                      setMenuOpen(false);
+                      setState(prev => ({ ...prev, menuOpen: false }));
                     }}
                     className="flex items-center gap-3 px-4 py-2 hover:bg-slate-100 text-slate-700 text-[14px] outline-none"
                   >
@@ -146,7 +150,7 @@ export function MessageBubble({
                     onClick={(e) => {
                       e.stopPropagation();
                       handleDownloadMedia();
-                      setMenuOpen(false);
+                      setState(prev => ({ ...prev, menuOpen: false }));
                     }}
                     className="flex items-center gap-3 px-4 py-2 hover:bg-slate-100 text-slate-700 text-[14px] outline-none"
                   >
@@ -157,7 +161,7 @@ export function MessageBubble({
                   onClick={(e) => {
                     e.stopPropagation();
                     onForwardClick(msg);
-                    setMenuOpen(false);
+                    setState(prev => ({ ...prev, menuOpen: false }));
                   }}
                   className="flex items-center gap-3 px-4 py-2 hover:bg-slate-100 text-slate-700 text-[14px] outline-none"
                 >
@@ -167,7 +171,7 @@ export function MessageBubble({
                   onClick={(e) => {
                     e.stopPropagation();
                     onDeleteClick();
-                    setMenuOpen(false);
+                    setState(prev => ({ ...prev, menuOpen: false }));
                   }}
                   className="flex items-center gap-3 px-4 py-2 hover:bg-red-50 text-red-600 text-[14px] outline-none mt-1 border-t border-slate-100 pt-2"
                 >

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, ZoomIn, ZoomOut } from 'lucide-react';
 
 export function ImageModal({ imageUrl, onClose }) {
-  const [scale, setScale] = useState(1);
+  const [state, setState] = useState({ scale: 1 });
   
   if (!imageUrl) return null;
 
@@ -12,10 +12,10 @@ export function ImageModal({ imageUrl, onClose }) {
       onClick={onClose}
     >
       <div className="absolute top-5 right-5 flex gap-4 z-10">
-        <button onClick={(e) => { e.stopPropagation(); setScale(s => Math.min(s + 0.5, 3)); }} className="text-white hover:text-blue-400 p-2 outline-none">
+        <button onClick={(e) => { e.stopPropagation(); setState(prev => ({ ...prev, scale: Math.min(prev.scale + 0.5, 3) })); }} className="text-white hover:text-blue-400 p-2 outline-none">
           <ZoomIn className="w-6 h-6" />
         </button>
-        <button onClick={(e) => { e.stopPropagation(); setScale(s => Math.max(s - 0.5, 0.5)); }} className="text-white hover:text-blue-400 p-2 outline-none">
+        <button onClick={(e) => { e.stopPropagation(); setState(prev => ({ ...prev, scale: Math.max(prev.scale - 0.5, 0.5) })); }} className="text-white hover:text-blue-400 p-2 outline-none">
           <ZoomOut className="w-6 h-6" />
         </button>
         <button onClick={onClose} className="text-white hover:text-red-500 p-2 outline-none">
@@ -27,7 +27,7 @@ export function ImageModal({ imageUrl, onClose }) {
         src={imageUrl}
         alt="Fullscreen Preview"
         onClick={(e) => e.stopPropagation()}
-        style={{ transform: `scale(${scale})` }}
+        style={{ transform: `scale(${state.scale})` }}
         className="max-w-[95vw] max-h-[95vh] object-contain transition-transform duration-300 cursor-zoom-in"
       />
     </div>

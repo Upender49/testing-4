@@ -2,106 +2,115 @@ import { useState } from "react";
 import { Camera, Edit3, MessageSquareText, RotateCw, LogOut, ChevronDown } from "lucide-react";
 
 export function StudentProfile() {
-    const defaultAccordionState = {
-        personal: true,
-        contact: true,
-        academic: true,
-        address: true
-    };
-    
-    const [accordionState, setAccordionState] = useState(defaultAccordionState);
-    
-    const defaultUserData = {
-        "_id": "65f0a001c3d4e5f600000101",
-        "first_name": "Aarav",
-        "last_name": "Patel",
-        "roll_no": "CS2023001",
-        "password": "$2b$10$hashedpasswordstudent1",
-        "phone_number": "+91-9876541111",
-        "date_of_birth": "2005-04-12T00:00:00.000Z",
-        "college_mail": "aarav.p@student.git.edu",
-        "person_mail": "aarav.patel05@gmail.com",
-        "city": "Bengaluru",
-        "batch": 2023,
-        "profile": "65f0a006c3d4e5f600000631",
-        "college": "65f0a005c3d4e5f600000501",
-        "gender": "male",
-        "pin_code": "560037",
-        "admission_type": "regular",
-        "state": "Karnataka",
-        "status": "active",
-        "country": "india",
-        "academic": {
-            "_id": {
-                "$oid": "69a2d579783b1d3cb7b43697"
-            },
-            "student_id": "65f0a001c3d4e5f600000101",
-            "branch": "Computer Science",
-            "aca_type": "major",
-            "section": 1,
-            "years": [
-                {
-                    "year": 1,
-                    "from": "2023",
-                    "to": "2024",
-                    "semesters": {
-                        "sem_number": 1,
-                        "sem_month_from": "August",
-                        "sem_month_to": "December",
-                        "sem_date_from": "2023-08-16",
-                        "sem_date_to": "2023-12-20",
-                        "registerd_subjects": [
-                            {
-                                "subject_id": "65f0a003c3d4e5f600000301",
-                                "attendance": "65f0a004c3d4e5f600000401",
-                                "teacher": "65f0a002c3d4e5f600000201"
-                            },
-                            {
-                                "subject_id": "65f0a003c3d4e5f600000302",
-                                "attendance": "65f0a004c3d4e5f600000402",
-                                "teacher": "65f0a002c3d4e5f600000202"
-                            }
-                        ]
-                    },
-                    "mentor": "65f0a002c3d4e5f600000205"
-                }
-            ],
-            "college": "65f0a005c3d4e5f600000501"
+    const [state, setState] = useState({
+        accordion: {
+            personal: true,
+            contact: true,
+            academic: true,
+            address: true
         },
-        "results": "65f0a011c3d4e5f600001101",
-        "uploads": "65f0a006c3d4e5f600000632",
-        "events_registered": [
-            "65f0a012c3d4e5f600001201"
-        ],
-        "ai_chat": [
-            "65f0a007c3d4e5f600000711"
-        ],
-        "address_line_1": "14 Cross, Marathahalli",
-        "address_line_2": "Near Bridge",
-        "createdAt": "2023-08-01T10:00:00.000Z",
-        "updatedAt": "2023-09-15T10:00:00.000Z"
-    };
-
-    const [userdata, setUserData] = useState(defaultUserData);
+        userdata: {
+            "_id": "65f0a001c3d4e5f600000101",
+            "first_name": "Aarav",
+            "last_name": "Patel",
+            "roll_no": "CS2023001",
+            "password": "$2b$10$hashedpasswordstudent1",
+            "phone_number": "+91-9876541111",
+            "date_of_birth": "2005-04-12T00:00:00.000Z",
+            "college_mail": "aarav.p@student.git.edu",
+            "person_mail": "aarav.patel05@gmail.com",
+            "city": "Bengaluru",
+            "batch": 2023,
+            "profile": "65f0a006c3d4e5f600000631",
+            "college": "65f0a005c3d4e5f600000501",
+            "gender": "male",
+            "pin_code": "560037",
+            "admission_type": "regular",
+            "state": "Karnataka",
+            "status": "active",
+            "country": "india",
+            "academic": {
+                "_id": {
+                    "$oid": "69a2d579783b1d3cb7b43697"
+                },
+                "student_id": "65f0a001c3d4e5f600000101",
+                "branch": "Computer Science",
+                "aca_type": "major",
+                "section": 1,
+                "years": [
+                    {
+                        "year": 1,
+                        "from": "2023",
+                        "to": "2024",
+                        "semesters": {
+                            "sem_number": 1,
+                            "sem_month_from": "August",
+                            "sem_month_to": "December",
+                            "sem_date_from": "2023-08-16",
+                            "sem_date_to": "2023-12-20",
+                            "registerd_subjects": [
+                                {
+                                    "subject_id": "65f0a003c3d4e5f600000301",
+                                    "attendance": "65f0a004c3d4e5f600000401",
+                                    "teacher": "65f0a002c3d4e5f600000201"
+                                },
+                                {
+                                    "subject_id": "65f0a003c3d4e5f600000302",
+                                    "attendance": "65f0a004c3d4e5f600000402",
+                                    "teacher": "65f0a002c3d4e5f600000202"
+                                }
+                            ]
+                        },
+                        "mentor": "65f0a002c3d4e5f600000205"
+                    }
+                ],
+                "college": "65f0a005c3d4e5f600000501"
+            },
+            "results": "65f0a011c3d4e5f600001101",
+            "uploads": "65f0a006c3d4e5f600000632",
+            "events_registered": [
+                "65f0a012c3d4e5f600001201"
+            ],
+            "ai_chat": [
+                "65f0a007c3d4e5f600000711"
+            ],
+            "address_line_1": "14 Cross, Marathahalli",
+            "address_line_2": "Near Bridge",
+            "createdAt": "2023-08-01T10:00:00.000Z",
+            "updatedAt": "2023-09-15T10:00:00.000Z"
+        }
+    });
 
     function formatDate(isoString) {
         return new Date(isoString).toISOString().split('T')[0];
     }
 
     function togglePersonalSection() {
-        setAccordionState(prev => ({ ...prev, personal: !prev.personal }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, personal: !prev.accordion.personal }
+        }));
     }
 
     function toggleContactSection() {
-        setAccordionState(prev => ({ ...prev, contact: !prev.contact }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, contact: !prev.accordion.contact }
+        }));
     }
 
     function toggleAcademicSection() {
-        setAccordionState(prev => ({ ...prev, academic: !prev.academic }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, academic: !prev.accordion.academic }
+        }));
     }
 
     function toggleAddressSection() {
-        setAccordionState(prev => ({ ...prev, address: !prev.address }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, address: !prev.accordion.address }
+        }));
     }
 
     return (
@@ -121,7 +130,7 @@ export function StudentProfile() {
                         
                         <div className="flex flex-col items-center md:items-start group/avatar">
                             <div className="w-40 h-40 rounded-full bg-white p-1 shadow-2xl transition-transform duration-500 group-hover/avatar:scale-105 ring-[6px] ring-white relative">
-                                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${userdata.first_name}&backgroundColor=b6e3f4`} alt="Photo" className="w-full h-full rounded-full object-cover" />
+                                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${state.userdata.first_name}&backgroundColor=b6e3f4`} alt="Photo" className="w-full h-full rounded-full object-cover" />
                                 <div className="absolute bottom-0 right-3 w-8 h-8 bg-emerald-500 rounded-full border-4 border-white flex items-center justify-center shadow-lg">
                                     <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
                                 </div>
@@ -151,10 +160,10 @@ export function StudentProfile() {
                         </div>
 
                         <div className="flex flex-col gap-2 mt-4 text-center md:text-left">
-                            <h1 className="font-heading font-extrabold text-3xl text-gray-800 tracking-tight leading-none">{userdata.first_name + " " + userdata.last_name}</h1>
+                            <h1 className="font-heading font-extrabold text-3xl text-gray-800 tracking-tight leading-none">{state.userdata.first_name + " " + state.userdata.last_name}</h1>
                             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                                <span className="text-emerald-400 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-emerald-50 rounded-full border border-emerald-100 shadow-sm">{userdata.academic.branch} Dept</span>
-                                <span className="text-blue-300 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-blue-50 rounded-full border border-blue-100 shadow-sm">{userdata.roll_no}</span>
+                                <span className="text-emerald-400 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-emerald-50 rounded-full border border-emerald-100 shadow-sm">{state.userdata.academic.branch} Dept</span>
+                                <span className="text-blue-300 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-blue-50 rounded-full border border-blue-100 shadow-sm">{state.userdata.roll_no}</span>
                             </div>
                         </div>
 
@@ -168,27 +177,27 @@ export function StudentProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Personal Information</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.personal ? 'rotate-180' : ''}`}></ChevronDown>
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.personal ? 'rotate-180' : ''}`}></ChevronDown>
                         </button>
-                        {accordionState.personal && (
+                        {state.accordion.personal && (
                             <div id="personal-content" className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">First Name</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.first_name}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.first_name}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">Last Name</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.last_name}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.last_name}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">Date of Birth</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{formatDate(userdata.date_of_birth)}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{formatDate(state.userdata.date_of_birth)}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">Gender</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.gender}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.gender}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -201,29 +210,29 @@ export function StudentProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Academic Details</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.academic ? 'rotate-180' : ''}`}></ChevronDown>
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.academic ? 'rotate-180' : ''}`}></ChevronDown>
                         </button>
-                        {accordionState.academic && (
+                        {state.accordion.academic && (
                             <div id="academic-content" className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Roll Number</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{userdata.roll_no}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{state.userdata.roll_no}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Branch & Year & Sem</p>
                                             <p className="text-gray-900 font-semibold text-sm uppercase leading-none">
-                                                {userdata.academic.branch} - {userdata.academic.years[0]?.year} Year - {userdata.academic.years[0]?.semesters?.sem_number} Sem
+                                                {state.userdata.academic.branch} - {state.userdata.academic.years[0]?.year} Year - {state.userdata.academic.years[0]?.semesters?.sem_number} Sem
                                             </p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Admission Type</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.admission_type}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.admission_type}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">College Mail</p>
-                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{userdata.college_mail}</p>
+                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{state.userdata.college_mail}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -236,15 +245,15 @@ export function StudentProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Contact Details</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.contact ? 'rotate-180' : ''}`}></ChevronDown>
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.contact ? 'rotate-180' : ''}`}></ChevronDown>
                         </button>
-                        {accordionState.contact && (
+                        {state.accordion.contact && (
                             <div id="contact-content" className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-violet-600 uppercase tracking-widest mb-1 opacity-60">Phone Number</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{userdata.phone_number}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{state.userdata.phone_number}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-violet-600 uppercase tracking-widest mb-1 opacity-60">Alternate Phone</p>
@@ -252,7 +261,7 @@ export function StudentProfile() {
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-violet-600 uppercase tracking-widest mb-1 opacity-60">Personal Mail</p>
-                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{userdata.person_mail}</p>
+                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{state.userdata.person_mail}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -265,35 +274,35 @@ export function StudentProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Address & Location</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.address ? 'rotate-180' : ''}`}></ChevronDown>
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.address ? 'rotate-180' : ''}`}></ChevronDown>
                         </button>
-                        {accordionState.address && (
+                        {state.accordion.address && (
                             <div id="address-content" className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Address Line 1</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{userdata.address_line_1}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{state.userdata.address_line_1}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">City</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.city}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.city}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Address Line 2</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{userdata.address_line_2}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{state.userdata.address_line_2}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">State/Province</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.state}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.state}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Pin Code</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{userdata.pin_code}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{state.userdata.pin_code}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Country</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{userdata.country}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.userdata.country}</p>
                                         </div>
                                     </div>
                                 </div>

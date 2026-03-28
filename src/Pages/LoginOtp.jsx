@@ -9,30 +9,24 @@ export function LoginOtp() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const defaultFilter = {
-    message: "",
-    type: "info",
-    show: false,
-  };
-
-  const defaultTimerState = {
-    time: 20,
-    showbtn: false,
-  };
-
-  const [user, setUser] = useState(location.state?.user || null);
-
-  const [filter, setFilter] = useState(
-    location.state?.user
+  const [state, setState] = useState({
+    user: location.state?.user || null,
+    filter: location.state?.user
       ? {
           message: `OTP is sent to ${location.state?.user.email}`,
           type: "info",
           show: true,
         }
-      : defaultFilter,
-  );
-
-  const [timerState, setTimerState] = useState(defaultTimerState);
+      : {
+          message: "",
+          type: "info",
+          show: false,
+        },
+    timerState: {
+      time: 20,
+      showbtn: false,
+    },
+  });
 
   useEffect(() => {
     if (!location.state || !location.state.user) {
@@ -41,32 +35,52 @@ export function LoginOtp() {
   }, [location, navigate]);
 
   useEffect(() => {
-    if (filter.show) {
+    if (state.filter.show) {
       const timer = setInterval(() => {
-        setFilter((prev) => ({
+        setState((prev) => ({
           ...prev,
-          show: false,
+          filter: {
+            ...prev.filter,
+            show: false,
+          },
         }));
       }, 5000);
       return () => clearInterval(timer);
     }
-  }, [filter.show]);
+  }, [state.filter.show]);
 
   useEffect(() => {
-    if (timerState.time <= 0) {
-      setTimerState((prev) => ({ ...prev, showbtn: true }));
+    if (state.timerState.time <= 0) {
+      if (!state.timerState.showbtn) {
+        setState((prev) => ({
+          ...prev,
+          timerState: {
+            ...prev.timerState,
+            showbtn: true,
+          },
+        }));
+      }
       return;
     }
     const timer = setInterval(() => {
-      setTimerState((prev) => ({ ...prev, time: prev.time - 1 }));
+      setState((prev) => ({
+        ...prev,
+        timerState: {
+          ...prev.timerState,
+          time: prev.timerState.time - 1,
+        },
+      }));
     }, 1000);
     return () => clearInterval(timer);
-  }, [timerState.time]);
+  }, [state.timerState.time, state.timerState.showbtn]);
 
   function onClose() {
-    setFilter((prev) => ({
+    setState((prev) => ({
       ...prev,
-      show: false,
+      filter: {
+        ...prev.filter,
+        show: false,
+      },
     }));
   }
 
@@ -82,15 +96,18 @@ export function LoginOtp() {
   }
 
   function handleResend() {
-    setTimerState({
-      time: 20,
-      showbtn: false,
-    });
-    setFilter({
-      message: `OTP resent to ${user?.email}`,
-      type: "info",
-      show: true,
-    });
+    setState((prev) => ({
+      ...prev,
+      timerState: {
+        time: 20,
+        showbtn: false,
+      },
+      filter: {
+        message: `OTP resent to ${prev.user?.email}`,
+        type: "info",
+        show: true,
+      },
+    }));
   }
 
   return (
@@ -116,16 +133,16 @@ export function LoginOtp() {
             <p className="text-slate-500 mt-2">
               OTP is sent to your registered email <br />
               <span className="font-semibold text-slate-700">
-                {user?.email}
+                {state.user?.email}
               </span>
             </p>
           </div>
 
           <div className="mb-3">
-            {filter.show && (
+            {state.filter.show && (
               <Toast
-                message={filter.message}
-                type={filter.type}
+                message={state.filter.message}
+                type={state.filter.type}
                 onClose={onClose}
               />
             )}
@@ -153,10 +170,10 @@ export function LoginOtp() {
             <div className="flex items-center justify-between">
               <button
                 type="button"
-                disabled={!timerState.showbtn}
+                disabled={!state.timerState.showbtn}
                 onClick={handleResend}
                 className={`text-sm font-medium transition-colors ${
-                  timerState.showbtn
+                  state.timerState.showbtn
                     ? "cursor-pointer text-brand-600 hover:text-brand-700"
                     : "text-slate-400 cursor-not-allowed"
                 }`}
@@ -164,11 +181,15 @@ export function LoginOtp() {
                 Resend OTP
               </button>
 
-              {!timerState.showbtn && (
+              {!state.timerState.showbtn && (
                 <p
-                  className={`text-sm ${timerState.time <= 10 && timerState.time > 0 ? "text-red-500 font-semibold" : "text-slate-500"}`}
+                  className={`text-sm ${
+                    state.timerState.time <= 10 && state.timerState.time > 0
+                      ? "text-red-500 font-semibold"
+                      : "text-slate-500"
+                  }`}
                 >
-                  Time Remaining: {formatTime(timerState.time)}
+                  Time Remaining: {formatTime(state.timerState.time)}
                 </p>
               )}
             </div>

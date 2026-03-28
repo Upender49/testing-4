@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { X, Image as ImageIcon, FileText, Link as LinkIcon, Download, Mic, Video } from 'lucide-react';
 
 export function MediaGalleryModal({ messages, onClose, onImageClick }) {
-  const [activeTab, setActiveTab] = useState('media');
+  const [state, setState] = useState({
+    activeTab: 'media'
+  });
 
   const mediaFiles = messages.filter(m => ['img', 'video', 'audio'].includes(m.type_media)).reverse();
   const docFiles = messages.filter(m => m.type_media === 'doc').reverse();
@@ -18,8 +20,8 @@ export function MediaGalleryModal({ messages, onClose, onImageClick }) {
 
   const TabButton = ({ id, label, icon: Icon, count }) => (
     <button 
-      onClick={() => setActiveTab(id)}
-      className={`flex items-center gap-2 px-4 py-3 border-b-2 font-medium transition-colors outline-none flex-1 justify-center ${activeTab === id ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+      onClick={() => setState({ activeTab: id })}
+      className={`flex items-center gap-2 px-4 py-3 border-b-2 font-medium transition-colors outline-none flex-1 justify-center ${state.activeTab === id ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
     >
       <Icon className="w-4 h-4" />
       {label} <span className="text-xs bg-slate-100 px-1.5 py-0.5 rounded-full text-slate-500">{count}</span>
@@ -58,7 +60,7 @@ export function MediaGalleryModal({ messages, onClose, onImageClick }) {
         
         <div className="flex-1 overflow-y-auto p-4 md:p-6 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full">
           
-          {activeTab === 'media' && (
+          {state.activeTab === 'media' && (
             mediaFiles.length > 0 ? (
               <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                 {mediaFiles.map((media, idx) => (
@@ -81,7 +83,7 @@ export function MediaGalleryModal({ messages, onClose, onImageClick }) {
             ) : <div className="flex items-center justify-center h-full text-slate-400 font-medium">No media found.</div>
           )}
 
-          {activeTab === 'docs' && (
+          {state.activeTab === 'docs' && (
             docFiles.length > 0 ? (
               <div className="flex flex-col gap-3 max-w-3xl mx-auto">
                 {docFiles.map((doc, idx) => (
@@ -106,7 +108,7 @@ export function MediaGalleryModal({ messages, onClose, onImageClick }) {
             ) : <div className="flex items-center justify-center h-full text-slate-400 font-medium">No documents found.</div>
           )}
 
-          {activeTab === 'links' && (
+          {state.activeTab === 'links' && (
             linkFiles.length > 0 ? (
               <div className="flex flex-col gap-3 max-w-3xl mx-auto">
                 {linkFiles.map((link, idx) => (

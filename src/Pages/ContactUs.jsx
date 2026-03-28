@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import ScrollReveal from 'scrollreveal';
-import BackgroundEffects  from '../components/BackgroundEffects';
+import BackgroundEffects from '../components/BackgroundEffects';
 
-export  function ContactUs() {
-  // State to manage which FAQ is currently open
-  const [openFaq, setOpenFaq] = useState(null);
+export function ContactUs() {
+  const [state, setState] = useState({
+    openFaq: null
+  });
 
-  // Initialize ScrollReveal
   useEffect(() => {
     const sr = ScrollReveal({
       origin: 'bottom',
@@ -25,14 +25,11 @@ export  function ContactUs() {
     return () => sr.destroy();
   }, []);
 
-  // Form submission handler
   const handleFormSubmit = (e) => {
     e.preventDefault();
     console.log("Form submitted!");
-    // Add your form submission logic here
   };
 
-  // FAQ Data Array (Makes rendering much cleaner in React)
   const faqs = [
     {
       question: "How long does it take to deploy CampusIQ?",
@@ -61,16 +58,17 @@ export  function ContactUs() {
   ];
 
   const toggleFaq = (index) => {
-    setOpenFaq(openFaq === index ? null : index);
+    setState(prev => ({
+      ...prev,
+      openFaq: prev.openFaq === index ? null : index
+    }));
   };
 
   return (
     <div className="mesh-bg font-body text-slate-600 antialiased selection:bg-brand-100 selection:text-brand-900 relative min-h-screen">
       
-      {/* Renders our separated animated background elements */}
       <BackgroundEffects />
 
-      {/* ═══════════════════ PAGE HEADER ═══════════════════ */}
       <section className="relative pt-28 pb-10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -94,7 +92,6 @@ export  function ContactUs() {
         <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-slate-200 to-transparent"></div>
       </section>
 
-      {/* ═══════════════════ CONTACT FORM ═══════════════════ */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-6 lg:px-10">
           <div className="reveal">
@@ -152,7 +149,6 @@ export  function ContactUs() {
         </div>
       </section>
 
-      {/* ═══════════════════ INFO CARDS 2×2 ═══════════════════ */}
       <section className="py-16 bg-slate-50/50 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="text-center mb-12 reveal">
@@ -162,7 +158,6 @@ export  function ContactUs() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {/* Sales */}
             <div className="card-base rounded-2xl p-6 border-l-[3px] border-l-brand-500 bg-linear-to-r from-brand-50/30 to-white reveal">
               <div className="absolute top-0 right-0 w-20 h-20 bg-linear-to-bl from-brand-200/30 to-transparent rounded-bl-full pointer-events-none"></div>
               <div className="relative z-10">
@@ -184,7 +179,6 @@ export  function ContactUs() {
               </div>
             </div>
 
-            {/* Technical Support */}
             <div className="card-base rounded-2xl p-6 border-l-[3px] border-l-emerald-500 bg-linear-to-r from-emerald-50/30 to-white reveal reveal-delay-1">
               <div className="absolute top-0 right-0 w-20 h-20 bg-linear-to-bl from-emerald-200/30 to-transparent rounded-bl-full pointer-events-none"></div>
               <div className="relative z-10">
@@ -206,7 +200,6 @@ export  function ContactUs() {
               </div>
             </div>
 
-            {/* Partnership */}
             <div className="card-base rounded-2xl p-6 border-l-[3px] border-l-violet-500 bg-linear-to-r from-violet-50/30 to-white reveal reveal-delay-2">
               <div className="absolute top-0 right-0 w-20 h-20 bg-linear-to-bl from-violet-200/30 to-transparent rounded-bl-full pointer-events-none"></div>
               <div className="relative z-10">
@@ -224,7 +217,6 @@ export  function ContactUs() {
               </div>
             </div>
 
-            {/* Office Location */}
             <div className="card-base rounded-2xl p-6 border-l-[3px] border-l-amber-500 bg-linear-to-r from-amber-50/30 to-white reveal reveal-delay-3">
               <div className="absolute top-0 right-0 w-20 h-20 bg-linear-to-bl from-amber-200/30 to-transparent rounded-bl-full pointer-events-none"></div>
               <div className="relative z-10">
@@ -245,7 +237,6 @@ export  function ContactUs() {
 
       <div className="h-px bg-linear-to-r from-transparent via-slate-200 to-transparent mx-10 lg:mx-32"></div>
 
-      {/* ═══════════════════ FAQ SECTION ═══════════════════ */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-6 lg:px-10">
           <div className="text-center mb-14 reveal">
@@ -255,9 +246,8 @@ export  function ContactUs() {
           </div>
 
           <div className="space-y-4 reveal reveal-delay-1">
-            {/* We map through our array of FAQs rather than writing out all 6 manually! */}
             {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
+              const isOpen = state.openFaq === index;
               return (
                 <div 
                   key={index} 

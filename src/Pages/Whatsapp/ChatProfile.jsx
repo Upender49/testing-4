@@ -3,9 +3,11 @@ import { X, Image as ImageIcon, ChevronRight, Heart, Bookmark, Eraser, Trash2, U
 import {MediaGalleryModal} from './MediaGalleryModal'; 
 
 export function ChatProfile({ activeChat, messages, onClose, onToggleFavorite, onToggleImportant, onClearChat, onDeleteChat, onImageClick }) {
-  const [showGallery, setShowGallery] = useState(false); 
-  const [memberSearch, setMemberSearch] = useState('');
-  const [expandedMembers, setExpandedMembers] = useState(false);
+  const [state, setState] = useState({
+    showGallery: false,
+    memberSearch: '',
+    expandedMembers: false
+  });
   
   if (!activeChat) return null;
 
@@ -18,11 +20,11 @@ export function ChatProfile({ activeChat, messages, onClose, onToggleFavorite, o
 
   const members = activeChat.members || [];
   const filteredMembers = useMemo(() => {
-    if (!memberSearch.trim()) return members;
-    return members.filter(m => m.name.toLowerCase().includes(memberSearch.toLowerCase()));
-  }, [members, memberSearch]);
+    if (!state.memberSearch.trim()) return members;
+    return members.filter(m => m.name.toLowerCase().includes(state.memberSearch.toLowerCase()));
+  }, [members, state.memberSearch]);
   
-  const displayMembers = expandedMembers || memberSearch ? filteredMembers : filteredMembers.slice(0, 5);
+  const displayMembers = state.expandedMembers || state.memberSearch ? filteredMembers : filteredMembers.slice(0, 5);
 
   return (
     <div className="absolute right-0 top-0 h-full w-87.5 md:w-100 bg-[#f1f5f9] border-l border-[#e2e8f0] shadow-[-4px_0_20px_rgba(0,0,0,0.1)] flex flex-col z-100 animate-[slideInRight_0.2s_ease-out] max-md:fixed max-md:inset-0 max-md:w-full">
@@ -49,7 +51,7 @@ export function ChatProfile({ activeChat, messages, onClose, onToggleFavorite, o
               <div className="relative group">
                 <Search className="w-4 h-4 text-slate-400 cursor-pointer hover:text-blue-500 transition-colors" />
                 <input 
-                  type="text" placeholder="Search members" value={memberSearch} onChange={e => setMemberSearch(e.target.value)}
+                  type="text" placeholder="Search members" value={state.memberSearch} onChange={e => setState(prev => ({ ...prev, memberSearch: e.target.value }))}
                   className="absolute right-6 top-1/2 -translate-y-1/2 w-0 group-hover:w-48 opacity-0 group-hover:opacity-100 transition-all bg-slate-100 rounded-full px-3 py-1 text-sm outline-none border border-slate-200" 
                 />
               </div>
@@ -75,15 +77,15 @@ export function ChatProfile({ activeChat, messages, onClose, onToggleFavorite, o
               ))}
             </div>
 
-            {!expandedMembers && !memberSearch && members.length > 5 && (
-              <button onClick={() => setExpandedMembers(true)} className="w-full text-center py-4 text-blue-600 font-medium hover:bg-slate-50 transition-colors border-t border-slate-100 text-[14px]">
+            {!state.expandedMembers && !state.memberSearch && members.length > 5 && (
+              <button onClick={() => setState(prev => ({ ...prev, expandedMembers: true }))} className="w-full text-center py-4 text-blue-600 font-medium hover:bg-slate-50 transition-colors border-t border-slate-100 text-[14px]">
                 View all ({members.length - 5} more)
               </button>
             )}
           </div>
         )}
 
-        <div onClick={() => setShowGallery(true)} className="p-4 px-6 bg-[#ffffff] mb-2 shadow-sm hover:bg-[#f8fafc] transition-colors cursor-pointer group">
+        <div onClick={() => setState(prev => ({ ...prev, showGallery: true }))} className="p-4 px-6 bg-[#ffffff] mb-2 shadow-sm hover:bg-[#f8fafc] transition-colors cursor-pointer group">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3 text-[#64748b]">
               <ImageIcon className="w-4 h-4" />
@@ -112,7 +114,7 @@ export function ChatProfile({ activeChat, messages, onClose, onToggleFavorite, o
 
       </div>
 
-      {showGallery && <MediaGalleryModal messages={messages} onClose={() => setShowGallery(false)} onImageClick={onImageClick} />}
+      {state.showGallery && <MediaGalleryModal messages={messages} onClose={() => setState(prev => ({ ...prev, showGallery: false }))} onImageClick={onImageClick} />}
     </div>
   );
 }

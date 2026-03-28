@@ -17,9 +17,6 @@ export function StudentSidebar({
     getSubMenuLinkClass,
 }) {
 
-    // --- EXTRACTED HANDLERS ---
-    
-    // Sidebar Expansion
     function handleSidebarContainerClick() {
         expandSidebar();
     }
@@ -28,7 +25,6 @@ export function StudentSidebar({
         e.stopPropagation();
     }
 
-    // Navigation Click Handler
     function handleLinkClick(e, menuId) {
         e.preventDefault();
         e.stopPropagation();
@@ -39,7 +35,6 @@ export function StudentSidebar({
         handleMenuSelection("my-profile");
     }
 
-    // Dropdown Toggles
     function toggleProfileDropdown() {
         handleDropdownClick("profile");
     }
@@ -60,7 +55,6 @@ export function StudentSidebar({
         handleDropdownClick("requests");
     }
 
-    // Hover Handlers
     function handleProfileEnter(e) {
         handleMouseEnter(e, `${userdata.first_name} ${userdata.last_name}`);
     }
@@ -103,18 +97,15 @@ export function StudentSidebar({
             onClick={handleSidebarContainerClick}
             className={`bg-[#051F3E] text-white h-full flex flex-col transition-all duration-300 ease-in-out z-30 shadow-2xl shrink-0 absolute sm:relative group/sidebar w-60 ${uiState.isSidebarOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0"} ${uiState.isSidebarCollapsed ? "sidebar-collapsed w-20! cursor-pointer" : ""} overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded-sm hover:[&::-webkit-scrollbar-thumb]:bg-white/40 overflow-x-hidden`}
         >
-            {/* Profile Section */}
             <div className="px-6 group-[.sidebar-collapsed]/sidebar:px-2 py-2 group-[.sidebar-collapsed]/sidebar:py-4 flex flex-col items-center border-b border-white/10 transition-all duration-300 shrink-0 relative">
                 <div
                     className="relative cursor-pointer group/profile mb-4"
                     onMouseEnter={handleProfileEnter}
                     onMouseLeave={handleMouseLeave}
                 >
-                    {/* Profile Image */}
                     <div className="profile-img w-20 h-20 group-[.sidebar-collapsed]/sidebar:w-12! group-[.sidebar-collapsed]/sidebar:h-12! group-[.sidebar-collapsed]/sidebar:mb-0 rounded-full bg-slate-700/50 p-1 transition-all duration-300 relative flex items-center justify-center overflow-hidden border border-white/20 shadow-lg" onClick={handleProfileImageClick}>
                         <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${userdata.first_name}&backgroundColor=b6e3f4`} alt="Student Profile" className="w-full h-full rounded-full object-cover z-10 relative" />
                     </div>
-                    {/* Tenure Badge */}
                     <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-blue-700 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full shadow-lg border border-white/20 z-20 whitespace-nowrap group-[.sidebar-collapsed]/sidebar:hidden transition-all duration-300 transform group-hover/profile:scale-105">
                         {userdata.batch} — {userdata.batch + 4}
                     </div>
@@ -125,7 +116,6 @@ export function StudentSidebar({
                     <span className="text-emerald-400 text-[10px] font-bold tracking-[0.2em] uppercase mt-1 drop-shadow-md">{userdata.academic.branch} Dept</span>
                     <span className="text-emerald-400 text-[10px] font-bold tracking-[0.2em] uppercase mt-1 drop-shadow-md">{userdata.roll_no}</span>
                     
-                    {/* Profile Quick Actions */}
                     <div className="flex items-center gap-4 w-full justify-center">
                         <button 
                             onClick={(e) => handleLinkClick(e, "my-profile")}
@@ -147,10 +137,8 @@ export function StudentSidebar({
                 </div>
             </div>
 
-            {/* Navigation Menu */}
             <nav className="py-4 flex flex-col gap-1.5 relative">
 
-                {/* Dashboard */}
                 <a
                     href="#"
                     onMouseEnter={handleDashboardEnter}
@@ -165,7 +153,6 @@ export function StudentSidebar({
                     <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm whitespace-nowrap">My Dashboard</span>
                 </a>
 
-                {/* Profile Section */}
                 <div className="relative border-t border-white/20">
                     <button
                         onClick={toggleProfileDropdown}
@@ -194,7 +181,6 @@ export function StudentSidebar({
                     </div>
                 </div>
 
-                {/* Academics Section */}
                 <div className="relative border-t border-white/20">
                     <button
                         onClick={toggleAcademicsDropdown}
@@ -243,7 +229,6 @@ export function StudentSidebar({
                     </div>
                 </div>
 
-                {/* Announcements Section */}
                 <div className="relative border-t border-white/20">
                     <button
                         onClick={toggleAnnouncementsDropdown}
@@ -272,7 +257,6 @@ export function StudentSidebar({
                     </div>
                 </div>
 
-                {/* Services Section */}
                 <div className="relative border-t border-white/20">
                     <button
                         onClick={toggleServicesDropdown}
@@ -301,7 +285,6 @@ export function StudentSidebar({
                     </div>
                 </div>
 
-                {/* Requests Section */}
                 <div className="relative border-t border-white/20">
                     <button
                         onClick={toggleRequestsDropdown}
@@ -335,9 +318,7 @@ export function StudentSidebar({
                 </div>
             </nav>
 
-            {/* Footer Actions */}
             <div className="p-2 group-[.sidebar-collapsed]/sidebar:pb-8 border-t border-white/20 bg-[#051F3E] shrink-0 relative z-50" onClick={preventFooterPropagation}>
-                {/* Sign Out */}
                 <a
                     href="#"
                     onMouseEnter={handleSignOutEnter}

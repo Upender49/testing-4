@@ -2,7 +2,6 @@ import { Menu, MessageSquare, Bell } from "lucide-react";
 
 export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, handleMouseLeave }) {
     
-    // --- HANDLERS ---
     function handleImageError(e) {
         e.currentTarget.src = 'https://ui-avatars.com/api/?name=CVR&background=0D8ABC&color=fff';
     }
@@ -21,9 +20,7 @@ export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, han
 
     return (
         <header className="bg-white shadow-sm h-16 flex items-center justify-between px-4 lg:px-6 shrink-0 z-40 border-b border-gray-200">
-            {/* Left Side: Logos and Toggle */}
             <div className="flex items-center gap-3 sm:gap-6">
-                {/* Hamburger Toggle & Logo Container */}
                 <div id="hamburger-container" className="flex items-center shrink-0 transition-all duration-300 border-r border-gray-200 pr-4 sm:pr-6 gap-3 sm:gap-4">
                     <button
                         onClick={onToggleSidebar}
@@ -32,7 +29,6 @@ export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, han
                         <Menu className="w-5 h-5 stroke-[2.5]" />
                     </button>
 
-                    {/* EduCore Logo */}
                     <div id="educore-logo" className="flex items-center gap-2 shrink-0 transition-all duration-300 group relative">
                         <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-sm">
                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -43,7 +39,6 @@ export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, han
                     </div>
                 </div>
 
-                {/* College Logo and Name */}
                 <div id="college-info" className="flex items-center gap-3 pl-2 sm:pl-0 group relative">
                     <div className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
                         <img 
@@ -57,9 +52,7 @@ export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, han
                 </div>
             </div>
 
-            {/* Right Side: Actions */}
             <div className="flex items-center gap-2 sm:gap-4 font-body">
-                {/* Messages */}
                 <div className="group relative">
                     <button
                         onMouseEnter={onMessagesEnter}
@@ -71,7 +64,6 @@ export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, han
                     </button>
                 </div>
 
-                {/* Notifications */}
                 <div className="group relative">
                     <button
                         onMouseEnter={onNotificationsEnter}
@@ -83,7 +75,6 @@ export function StudentHeader({ userdata, onToggleSidebar, handleMouseEnter, han
                     </button>
                 </div>
 
-                {/* User Profile Thumbnail */}
                 <div className="group relative">
                     <div
                         onMouseEnter={onProfileEnter}

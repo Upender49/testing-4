@@ -11,100 +11,93 @@ export function Login() {
   const navigate = useNavigate();
   const { name, image } = location.state || {};
 
-  const defaultUser = {
+  const [state, setState] = useState({
     email: "",
     password: "",
     remember: false,
-  };
-
-  const defaultFilter = {
     loading: false,
     eyeStatus: false,
     error: {
       message: "",
       status: false,
     },
-  };
-
-  const [user, setUser] = useState(defaultUser);
-  const [filter, setFilter] = useState(defaultFilter);
+  });
 
   function verify() {
-    if (user.email !== "" && user.password !== "") return true;
-    else return false;
+    return state.email !== "" && state.password !== "";
   }
 
   function handleEmailChange(e) {
-    setUser({
-      ...user,
+    setState((prev) => ({
+      ...prev,
       email: e.target.value,
-    });
+    }));
   }
 
   function handlePasswordChange(e) {
-    setUser({
-      ...user,
+    setState((prev) => ({
+      ...prev,
       password: e.target.value,
-    });
+    }));
   }
 
   function handleRememberMeChange(e) {
-    setUser({
-      ...user,
+    setState((prev) => ({
+      ...prev,
       remember: e.target.checked,
-    });
+    }));
   }
 
   function handleEyeStatusClick() {
-    setFilter({
-      ...filter,
-      eyeStatus: !filter.eyeStatus,
-    });
+    setState((prev) => ({
+      ...prev,
+      eyeStatus: !prev.eyeStatus,
+    }));
   }
 
   function onClose() {
-    setFilter({
-      ...filter,
+    setState((prev) => ({
+      ...prev,
       error: {
         message: "",
         status: false,
       },
-    });
+    }));
   }
 
   function handleFormSubmit(e) {
     e.preventDefault();
 
-    setFilter({
-      ...filter,
+    setState((prev) => ({
+      ...prev,
       loading: true,
-    });
+    }));
 
     if (verify()) {
       setTimeout(() => {
-        setFilter({
-          ...filter,
+        setState((prev) => ({
+          ...prev,
           loading: false,
-        });
+        }));
         navigate("/loginpage/otp", {
           state: {
             user: {
-              email: user.email,
-              password: user.password,
-              remember: user.remember,
+              email: state.email,
+              password: state.password,
+              remember: state.remember,
             },
           },
         });
       }, 2000);
     } else {
-      setFilter({
-        ...filter,
+      setState((prev) => ({
+        ...prev,
         loading: false,
         error: {
           message: "Fill all the fields",
           status: true,
         },
-      });
+      }));
     }
   }
 
@@ -140,9 +133,9 @@ export function Login() {
           </div>
 
           <div className="mb-3">
-            {filter.error.status && (
+            {state.error.status && (
               <Toast
-                message={filter.error.message}
+                message={state.error.message}
                 type="error"
                 onClose={onClose}
               />
@@ -162,7 +155,7 @@ export function Login() {
                 id="email"
                 required
                 placeholder="Enter your email"
-                value={user.email}
+                value={state.email}
                 onChange={handleEmailChange}
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-800 placeholder-slate-400 text-sm transition-all hover:border-slate-300 focus:outline-none focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/18 bg-white"
               />
@@ -179,11 +172,11 @@ export function Login() {
               </div>
               <div className="relative group shadow-sm transition-all focus-within:ring-[3px] focus-within:ring-brand-500/18 rounded-xl bg-white">
                 <input
-                  type={filter.eyeStatus ? "text" : "password"}
+                  type={state.eyeStatus ? "text" : "password"}
                   id="password"
                   required
                   placeholder="Enter your password"
-                  value={user.password}
+                  value={state.password}
                   onChange={handlePasswordChange}
                   className="w-full px-4 py-3 pr-12 rounded-xl border border-slate-200 text-slate-800 placeholder-slate-400 text-sm transition-all hover:border-slate-300 focus:outline-none focus:border-brand-500 bg-transparent"
                 />
@@ -192,7 +185,7 @@ export function Login() {
                   onClick={handleEyeStatusClick}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none"
                 >
-                  {filter.eyeStatus ? <Eye size={20} /> : <EyeOff size={20} />}
+                  {state.eyeStatus ? <Eye size={20} /> : <EyeOff size={20} />}
                 </button>
               </div>
             </div>
@@ -202,7 +195,7 @@ export function Login() {
                 <input
                   type="checkbox"
                   id="remember"
-                  checked={user.remember}
+                  checked={state.remember}
                   onChange={handleRememberMeChange}
                   className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 transition-all cursor-pointer"
                 />
@@ -220,12 +213,12 @@ export function Login() {
 
             <button
               type="submit"
-              disabled={filter.loading}
+              disabled={state.loading}
               className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-linear-to-br from-brand-600 to-brand-500 text-white text-sm font-heading font-semibold hover:from-brand-700 hover:to-brand-600 transition-all active:scale-95 shadow-lg shadow-brand-200 ${
-                filter.loading ? "opacity-70 cursor-not-allowed" : ""
+                state.loading ? "opacity-70 cursor-not-allowed" : ""
               }`}
             >
-              {filter.loading ? (
+              {state.loading ? (
                 <span>Loading...</span>
               ) : (
                 <>

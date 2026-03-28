@@ -6,12 +6,14 @@ export function ChatArea({
   activeChat, messages, onSendMessage, onToggleInfo, onBack, onImageClick, onForwardClick, replyingTo, onSetReply, onDeleteMessage, onAddReaction,
   onToggleFavorite, onToggleImportant, onClearChat, onDeleteChat
 }) {
-  const [inputText, setInputText] = useState('');
-  const [mediaPreviews, setMediaPreviews] = useState([]); 
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [showHeaderMenu, setShowHeaderMenu] = useState(false); 
-  const [showAttachMenu, setShowAttachMenu] = useState(false); 
-  const [acceptType, setAcceptType] = useState('*/*'); 
+  const [state, setState] = useState({
+    inputText: '',
+    mediaPreviews: [],
+    showEmojiPicker: false,
+    showHeaderMenu: false,
+    showAttachMenu: false,
+    acceptType: '*/*'
+  });
   
   const messagesEndRef = useRef(null);
   const fileInputRef = useRef(null); 
@@ -29,8 +31,12 @@ export function ChatArea({
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (headerMenuRef.current && !headerMenuRef.current.contains(event.target)) setShowHeaderMenu(false);
-      if (attachMenuRef.current && !attachMenuRef.current.contains(event.target)) setShowAttachMenu(false);
+      if (headerMenuRef.current && !headerMenuRef.current.contains(event.target)) {
+          setState(prev => ({ ...prev, showHeaderMenu: false }));
+      }
+      if (attachMenuRef.current && !attachMenuRef.current.contains(event.target)) {
+          setState(prev => ({ ...prev, showAttachMenu: false }));
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -38,19 +44,19 @@ export function ChatArea({
 
   const handleSend = (e) => {
     if(e) e.preventDefault();
-    if (inputText.trim() || mediaPreviews.length > 0) {
-      if (mediaPreviews.length > 0) {
-        mediaPreviews.forEach((media, index) => onSendMessage(index === 0 ? inputText : '', media));
+    if (state.inputText.trim() || state.mediaPreviews.length > 0) {
+      if (state.mediaPreviews.length > 0) {
+        state.mediaPreviews.forEach((media, index) => onSendMessage(index === 0 ? state.inputText : '', media));
       } else {
-        onSendMessage(inputText);
+        onSendMessage(state.inputText);
       }
-      setInputText(''); setMediaPreviews([]); setShowEmojiPicker(false); textInputRef.current?.focus(); 
+      setState(prev => ({ ...prev, inputText: '', mediaPreviews: [], showEmojiPicker: false })); 
+      textInputRef.current?.focus(); 
     }
   };
 
   const handleAttachClick = (type) => {
-    setAcceptType(type);
-    setShowAttachMenu(false);
+    setState(prev => ({ ...prev, acceptType: type, showAttachMenu: false }));
     setTimeout(() => fileInputRef.current?.click(), 50); 
   };
 
@@ -65,7 +71,7 @@ export function ChatArea({
         else if (file.type.startsWith('audio/')) type_media = 'audio';
         return { url, type_media, name: file.name, size: (file.size / 1024 / 1024).toFixed(2) + ' MB' };
       });
-      setMediaPreviews(prev => [...prev, ...newFiles]);
+      setState(prev => ({ ...prev, mediaPreviews: [...prev.mediaPreviews, ...newFiles] }));
       e.target.value = ''; 
       textInputRef.current?.focus();
     }
@@ -80,7 +86,9 @@ export function ChatArea({
         pastedFiles.push({ url: URL.createObjectURL(file), type_media: 'img', name: 'Pasted Image' }); 
       }
     }
-    if (pastedFiles.length > 0) setMediaPreviews(prev => [...prev, ...pastedFiles]);
+    if (pastedFiles.length > 0) {
+        setState(prev => ({ ...prev, mediaPreviews: [...prev.mediaPreviews, ...pastedFiles] }));
+    }
   };
 
   if (!activeChat) { 
@@ -95,7 +103,7 @@ export function ChatArea({
     );
   }
 
-  const isSendDisabled = !inputText.trim() && mediaPreviews.length === 0;
+  const isSendDisabled = !state.inputText.trim() && state.mediaPreviews.length === 0;
 
   return (
     <div className={`relative flex-1 bg-[#efeae2] overflow-hidden flex flex-col z-0 max-md:fixed max-md:inset-0 max-md:z-50 ${activeChat ? 'max-md:flex' : 'max-md:hidden'}`}>
@@ -114,14 +122,14 @@ export function ChatArea({
         </div>
         
         <div className="flex items-center gap-5 text-white relative shrink-0" ref={headerMenuRef}>
-          <button onClick={() => setShowHeaderMenu(!showHeaderMenu)} className="hover:text-blue-200 transition-colors outline-none shrink-0"><EllipsisVertical className="w-5 h-5" /></button>
-          {showHeaderMenu && (
+          <button onClick={() => setState(prev => ({ ...prev, showHeaderMenu: !prev.showHeaderMenu }))} className="hover:text-blue-200 transition-colors outline-none shrink-0"><EllipsisVertical className="w-5 h-5" /></button>
+          {state.showHeaderMenu && (
             <div className="absolute right-0 top-full mt-2 bg-white rounded-lg shadow-xl z-200 w-56 border border-slate-200 flex flex-col py-1.5 animate-[fadeIn_0.1s_ease-out]">
-              <button onClick={() => { onToggleFavorite(); setShowHeaderMenu(false); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-slate-700 text-[14.5px] outline-none"><Heart className={`w-4 h-4 ${activeChat.isFavorite ? 'fill-blue-500 text-blue-500' : 'text-slate-400'}`} /> {activeChat.isFavorite ? 'Remove Favorite' : 'Add to Favorites'}</button>
-              <button onClick={() => { onToggleImportant(); setShowHeaderMenu(false); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-slate-700 text-[14.5px] outline-none"><Bookmark className={`w-4 h-4 ${activeChat.isImportant ? 'fill-blue-500 text-blue-500' : 'text-slate-400'}`} /> {activeChat.isImportant ? 'Remove Important' : 'Add to Important'}</button>
+              <button onClick={() => { onToggleFavorite(); setState(prev => ({ ...prev, showHeaderMenu: false })); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-slate-700 text-[14.5px] outline-none"><Heart className={`w-4 h-4 ${activeChat.isFavorite ? 'fill-blue-500 text-blue-500' : 'text-slate-400'}`} /> {activeChat.isFavorite ? 'Remove Favorite' : 'Add to Favorites'}</button>
+              <button onClick={() => { onToggleImportant(); setState(prev => ({ ...prev, showHeaderMenu: false })); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-slate-700 text-[14.5px] outline-none"><Bookmark className={`w-4 h-4 ${activeChat.isImportant ? 'fill-blue-500 text-blue-500' : 'text-slate-400'}`} /> {activeChat.isImportant ? 'Remove Important' : 'Add to Important'}</button>
               <div className="h-px bg-slate-100 my-1"></div>
-              <button onClick={() => { onClearChat(); setShowHeaderMenu(false); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 text-red-600 text-[14.5px] outline-none"><Eraser className="w-4 h-4 text-red-400" /> Clear Chat</button>
-              <button onClick={() => { onDeleteChat(); setShowHeaderMenu(false); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 text-red-600 text-[14.5px] outline-none"><Trash2 className="w-4 h-4 text-red-400" /> Delete Chat</button>
+              <button onClick={() => { onClearChat(); setState(prev => ({ ...prev, showHeaderMenu: false })); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 text-red-600 text-[14.5px] outline-none"><Eraser className="w-4 h-4 text-red-400" /> Clear Chat</button>
+              <button onClick={() => { onDeleteChat(); setState(prev => ({ ...prev, showHeaderMenu: false })); }} className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 text-red-600 text-[14.5px] outline-none"><Trash2 className="w-4 h-4 text-red-400" /> Delete Chat</button>
             </div>
           )}
         </div>
@@ -135,7 +143,7 @@ export function ChatArea({
       </div>
 
       <div className="relative flex flex-col px-4 pb-4 pt-2 shrink-0 z-20 bg-transparent">
-        <input type="file" ref={fileInputRef} onChange={handleFileChange} accept={acceptType} multiple className="hidden" />
+        <input type="file" ref={fileInputRef} onChange={handleFileChange} accept={state.acceptType} multiple className="hidden" />
 
         <div className="relative flex-1 flex flex-col bg-white rounded-xl shadow-md border border-[#e2e8f0] focus-within:ring-2 focus-within:ring-blue-500/50 transition-all duration-300 w-full overflow-visible">
           
@@ -150,11 +158,11 @@ export function ChatArea({
             </div>
           )}
 
-          {mediaPreviews.length > 0 && (
+          {state.mediaPreviews.length > 0 && (
              <div className="flex flex-wrap gap-2 p-3 bg-slate-50 border-b border-slate-100 rounded-t-xl">
-                {mediaPreviews.map((media, idx) => (
+                {state.mediaPreviews.map((media, idx) => (
                   <div key={idx} className="relative bg-white rounded-lg shadow-sm border border-slate-200 p-2 flex items-center gap-3">
-                    <button type="button" onClick={() => setMediaPreviews(prev => prev.filter((_, i) => i !== idx))} className="absolute -top-2 -right-2 bg-slate-700 text-white rounded-full p-1 shadow hover:bg-slate-800 z-10 outline-none"><X className="w-3.5 h-3.5" /></button>
+                    <button type="button" onClick={() => setState(prev => ({ ...prev, mediaPreviews: prev.mediaPreviews.filter((_, i) => i !== idx) }))} className="absolute -top-2 -right-2 bg-slate-700 text-white rounded-full p-1 shadow hover:bg-slate-800 z-10 outline-none"><X className="w-3.5 h-3.5" /></button>
                     {media.type_media === 'img' && <img src={media.url} alt="Preview" className="h-14 w-14 object-cover rounded-md" />}
                     {media.type_media === 'video' && <Video className="w-8 h-8 text-blue-500" />}
                     {media.type_media === 'audio' && <Music className="w-8 h-8 text-emerald-500" />}
@@ -167,17 +175,17 @@ export function ChatArea({
 
           <form onSubmit={handleSend} className="flex items-center px-2 py-1.5 gap-2">
             <div className="relative">
-              <button type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="flex items-center justify-center w-10 h-10 text-slate-400 hover:text-yellow-500 transition-colors rounded-full hover:bg-slate-50 outline-none"><Smile className="w-6 h-6" /></button>
-              {showEmojiPicker && (
+              <button type="button" onClick={() => setState(prev => ({ ...prev, showEmojiPicker: !prev.showEmojiPicker }))} className="flex items-center justify-center w-10 h-10 text-slate-400 hover:text-yellow-500 transition-colors rounded-full hover:bg-slate-50 outline-none"><Smile className="w-6 h-6" /></button>
+              {state.showEmojiPicker && (
                 <div className="absolute bottom-[calc(100%+12px)] -left-2 bg-white border border-slate-200 shadow-2xl rounded-xl p-3 grid grid-cols-6 gap-2 z-100 w-max animate-[fadeIn_0.1s_ease-out] origin-bottom-left">
-                  {emojiList.map(emoji => <button key={emoji} type="button" onClick={() => setInputText(prev => prev + emoji)} className="text-2xl hover:bg-slate-100 p-1.5 rounded-lg transition-transform hover:scale-110 outline-none">{emoji}</button>)}
+                  {emojiList.map(emoji => <button key={emoji} type="button" onClick={() => setState(prev => ({ ...prev, inputText: prev.inputText + emoji }))} className="text-2xl hover:bg-slate-100 p-1.5 rounded-lg transition-transform hover:scale-110 outline-none">{emoji}</button>)}
                 </div>
               )}
             </div>
 
             <div className="relative" ref={attachMenuRef}>
-              <button type="button" onClick={() => setShowAttachMenu(!showAttachMenu)} className="flex items-center justify-center w-10 h-10 text-slate-400 hover:text-blue-600 transition-colors rounded-full hover:bg-slate-50 outline-none"><Plus className="w-6 h-6" /></button>
-              {showAttachMenu && (
+              <button type="button" onClick={() => setState(prev => ({ ...prev, showAttachMenu: !prev.showAttachMenu }))} className="flex items-center justify-center w-10 h-10 text-slate-400 hover:text-blue-600 transition-colors rounded-full hover:bg-slate-50 outline-none"><Plus className="w-6 h-6" /></button>
+              {state.showAttachMenu && (
                 <div className="absolute bottom-12 left-0 bg-white border border-slate-200 shadow-xl rounded-xl py-2 w-48 z-100 animate-[fadeIn_0.1s_ease-out]">
                   <button type="button" onClick={() => handleAttachClick('image/*')} className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-slate-700 outline-none transition-colors"><div className="bg-blue-100 p-2 rounded-full text-blue-600"><ImageIcon className="w-4 h-4" /></div> Photos</button>
                   <button type="button" onClick={() => handleAttachClick('video/mp4,video/quicktime,video/webm')} className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-slate-700 outline-none transition-colors"><div className="bg-pink-100 p-2 rounded-full text-pink-600"><Video className="w-4 h-4" /></div> Video</button>
@@ -187,7 +195,7 @@ export function ChatArea({
               )}
             </div>
             
-            <input type="text" ref={textInputRef} placeholder="Type a message..." value={inputText} onChange={(e) => setInputText(e.target.value)} onPaste={handlePaste} className="flex-1 bg-transparent px-2 py-2 text-[14.5px] outline-none text-[#1e293b]" />
+            <input type="text" ref={textInputRef} placeholder="Type a message..." value={state.inputText} onChange={(e) => setState(prev => ({ ...prev, inputText: e.target.value }))} onPaste={handlePaste} className="flex-1 bg-transparent px-2 py-2 text-[14.5px] outline-none text-[#1e293b]" />
             
             <button type="submit" disabled={isSendDisabled} className={`w-10 h-10 flex items-center justify-center rounded-full transition-colors shadow-sm outline-none shrink-0 ${isSendDisabled ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700'}`}>
               <Send className="w-4 h-4 ml-0.5" />

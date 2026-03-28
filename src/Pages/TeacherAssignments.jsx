@@ -5,7 +5,6 @@ import {
     Clock3, CheckCircle, Search
 } from "lucide-react";
 
-// Expanded dummy data with advanced filter properties
 const mockAssignments = [
     {
         id: 1,
@@ -141,27 +140,27 @@ const mockAssignments = [
     }
 ];
 
-// Helper to parse DD/MM/YYYY into a Date object for sorting
 const parseDate = (dateString) => {
     const [day, month, year] = dateString.split('/');
     return new Date(`${year}-${month}-${day}`);
 };
 
 export function TeacherAssignments() {
-    const [isLoading, setIsLoading] = useState(true);
-    const [activeTab, setActiveTab] = useState('all');
-    const [searchQuery, setSearchQuery] = useState('');
-    const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const [isSubjectOpen, setIsSubjectOpen] = useState(false);
-    const [dateSortDesc, setDateSortDesc] = useState(true);
-    const [selectedSubject, setSelectedSubject] = useState('All Subjects');
-
-    const [advancedFilters, setAdvancedFilters] = useState({
-        course: '',
-        batch: '',
-        semester: '',
-        branch: '',
-        section: ''
+    const [state, setState] = useState({
+        isLoading: true,
+        activeTab: 'all',
+        searchQuery: '',
+        isFilterOpen: false,
+        isSubjectOpen: false,
+        dateSortDesc: true,
+        selectedSubject: 'All Subjects',
+        advancedFilters: {
+            course: '',
+            batch: '',
+            semester: '',
+            branch: '',
+            section: ''
+        }
     });
 
     const filterRef = useRef(null);
@@ -169,15 +168,15 @@ export function TeacherAssignments() {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            setIsLoading(false);
+            setState(prev => ({ ...prev, isLoading: false }));
         }, 1200);
 
         function handleClickOutside(event) {
             if (filterRef.current && !filterRef.current.contains(event.target)) {
-                setIsFilterOpen(false);
+                setState(prev => ({ ...prev, isFilterOpen: false }));
             }
             if (subjectRef.current && !subjectRef.current.contains(event.target)) {
-                setIsSubjectOpen(false);
+                setState(prev => ({ ...prev, isSubjectOpen: false }));
             }
         }
         document.addEventListener("mousedown", handleClickOutside);
@@ -189,61 +188,57 @@ export function TeacherAssignments() {
     }, []);
 
     const handleSubjectSelect = (subject) => {
-        setSelectedSubject(subject);
-        setIsSubjectOpen(false);
+        setState(prev => ({ ...prev, selectedSubject: subject, isSubjectOpen: false }));
     };
 
     const handleAdvancedFilterChange = (e) => {
         const { name, value } = e.target;
-        setAdvancedFilters(prev => ({
+        setState(prev => ({
             ...prev,
-            [name]: value
+            advancedFilters: {
+                ...prev.advancedFilters,
+                [name]: value
+            }
         }));
     };
 
     const applyFilters = () => {
-        setIsFilterOpen(false);
+        setState(prev => ({ ...prev, isFilterOpen: false }));
     };
 
-    // --- Core Filter Logic ---
     let filteredAssignments = mockAssignments.filter(assignment => {
-        // 1. Tab Filter
-        if (activeTab !== 'all' && activeTab !== 'marks' && assignment.status !== activeTab) {
+        if (state.activeTab !== 'all' && state.activeTab !== 'marks' && assignment.status !== state.activeTab) {
             return false;
         }
 
-        // 2. Search Filter
-        if (searchQuery) {
-            const lowerQuery = searchQuery.toLowerCase();
+        if (state.searchQuery) {
+            const lowerQuery = state.searchQuery.toLowerCase();
             if (!assignment.title.toLowerCase().includes(lowerQuery) && 
                 !assignment.subject.toLowerCase().includes(lowerQuery)) {
                 return false;
             }
         }
 
-        // 3. Subject Dropdown Filter
-        if (selectedSubject !== 'All Subjects' && assignment.subject !== selectedSubject) {
+        if (state.selectedSubject !== 'All Subjects' && assignment.subject !== state.selectedSubject) {
             return false;
         }
 
-        // 4. Advanced Filters
-        if (advancedFilters.course && assignment.course !== advancedFilters.course) return false;
-        if (advancedFilters.batch && assignment.batch !== advancedFilters.batch) return false;
-        if (advancedFilters.semester && assignment.semester !== advancedFilters.semester) return false;
-        if (advancedFilters.branch && assignment.branch !== advancedFilters.branch) return false;
-        if (advancedFilters.section && assignment.section !== advancedFilters.section) return false;
+        if (state.advancedFilters.course && assignment.course !== state.advancedFilters.course) return false;
+        if (state.advancedFilters.batch && assignment.batch !== state.advancedFilters.batch) return false;
+        if (state.advancedFilters.semester && assignment.semester !== state.advancedFilters.semester) return false;
+        if (state.advancedFilters.branch && assignment.branch !== state.advancedFilters.branch) return false;
+        if (state.advancedFilters.section && assignment.section !== state.advancedFilters.section) return false;
 
         return true;
     });
 
-    // --- Core Sorting Logic ---
     filteredAssignments.sort((a, b) => {
         const dateA = parseDate(a.startDate);
         const dateB = parseDate(b.startDate);
-        return dateSortDesc ? dateB - dateA : dateA - dateB;
+        return state.dateSortDesc ? dateB - dateA : dateA - dateB;
     });
 
-    if (isLoading) {
+    if (state.isLoading) {
         return (
             <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center font-sans">
                 <div className="w-12 h-12 border-4 border-slate-200 border-t-[#012029] rounded-full animate-spin mb-4"></div>
@@ -292,9 +287,9 @@ export function TeacherAssignments() {
                     {['all', 'active', 'completed', 'expired', 'marks'].map((tab) => (
                         <button 
                             key={tab}
-                            onClick={() => setActiveTab(tab)} 
+                            onClick={() => setState(prev => ({ ...prev, activeTab: tab }))} 
                             className={`px-6 py-3 text-sm whitespace-nowrap transition-all ${
-                                activeTab === tab 
+                                state.activeTab === tab 
                                 ? 'font-semibold text-[#012029] border-b-2 border-[#012029]' 
                                 : 'font-medium text-slate-500 hover:text-slate-700'
                             }`}
@@ -311,8 +306,8 @@ export function TeacherAssignments() {
                             <input 
                                 type="text" 
                                 placeholder="Search assignments..." 
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
+                                value={state.searchQuery}
+                                onChange={(e) => setState(prev => ({ ...prev, searchQuery: e.target.value }))}
                                 className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-full focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-sm font-medium outline-none placeholder:text-slate-400"
                             />
                             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -320,23 +315,23 @@ export function TeacherAssignments() {
 
                         <div className="relative" ref={filterRef}>
                             <button 
-                                onClick={() => setIsFilterOpen(!isFilterOpen)} 
+                                onClick={() => setState(prev => ({ ...prev, isFilterOpen: !prev.isFilterOpen }))} 
                                 className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-full text-sm font-bold text-slate-700 hover:border-teal-400 hover:text-teal-600 transition-all shadow-sm group"
                             >
                                 <SlidersHorizontal className="w-4 h-4 transition-transform group-hover:rotate-12" />
                                 Filter
-                                {(advancedFilters.course || advancedFilters.batch || advancedFilters.semester || advancedFilters.branch || advancedFilters.section) && (
+                                {(state.advancedFilters.course || state.advancedFilters.batch || state.advancedFilters.semester || state.advancedFilters.branch || state.advancedFilters.section) && (
                                     <span className="w-2 h-2 rounded-full bg-teal-500"></span>
                                 )}
-                                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isFilterOpen ? 'rotate-180' : ''}`} />
+                                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${state.isFilterOpen ? 'rotate-180' : ''}`} />
                             </button>
                             
-                            {isFilterOpen && (
+                            {state.isFilterOpen && (
                                 <div className="absolute left-0 top-full mt-2 w-full sm:w-120 bg-white border border-slate-200 rounded-2xl p-5 shadow-xl z-50">
                                     <div className="flex items-center justify-between mb-4">
                                         <h4 className="font-bold text-slate-800">Advanced Filters</h4>
                                         <button 
-                                            onClick={() => setAdvancedFilters({ course: '', batch: '', semester: '', branch: '', section: '' })}
+                                            onClick={() => setState(prev => ({ ...prev, advancedFilters: { course: '', batch: '', semester: '', branch: '', section: '' } }))}
                                             className="text-xs font-bold text-red-500 hover:text-red-600"
                                         >
                                             Clear All
@@ -345,7 +340,7 @@ export function TeacherAssignments() {
                                     <div className="grid grid-cols-2 gap-x-4 gap-y-3">
                                         <div className="space-y-1.5">
                                             <label className="text-[10px] font-bold text-slate-400 uppercase ml-1">Course</label>
-                                            <select name="course" value={advancedFilters.course} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
+                                            <select name="course" value={state.advancedFilters.course} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
                                                 <option value="">All Courses</option>
                                                 <option value="btech">B.Tech</option>
                                                 <option value="mtech">M.Tech</option>
@@ -353,7 +348,7 @@ export function TeacherAssignments() {
                                         </div>
                                         <div className="space-y-1.5">
                                             <label className="text-[10px] font-bold text-slate-400 uppercase ml-1">Batch</label>
-                                            <select name="batch" value={advancedFilters.batch} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
+                                            <select name="batch" value={state.advancedFilters.batch} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
                                                 <option value="">All Batches</option>
                                                 <option value="2022">2022</option>
                                                 <option value="2023">2023</option>
@@ -363,7 +358,7 @@ export function TeacherAssignments() {
                                         </div>
                                         <div className="space-y-1.5">
                                             <label className="text-[10px] font-bold text-slate-400 uppercase ml-1">Semester</label>
-                                            <select name="semester" value={advancedFilters.semester} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
+                                            <select name="semester" value={state.advancedFilters.semester} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
                                                 <option value="">All Semesters</option>
                                                 <option value="1">Sem 1</option>
                                                 <option value="2">Sem 2</option>
@@ -377,7 +372,7 @@ export function TeacherAssignments() {
                                         </div>
                                         <div className="space-y-1.5">
                                             <label className="text-[10px] font-bold text-slate-400 uppercase ml-1">Branch</label>
-                                            <select name="branch" value={advancedFilters.branch} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
+                                            <select name="branch" value={state.advancedFilters.branch} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
                                                 <option value="">All Branches</option>
                                                 <option value="cse">CSE</option>
                                                 <option value="it">IT</option>
@@ -389,7 +384,7 @@ export function TeacherAssignments() {
                                         </div>
                                         <div className="space-y-1.5 col-span-2">
                                             <label className="text-[10px] font-bold text-slate-400 uppercase ml-1">Section</label>
-                                            <select name="section" value={advancedFilters.section} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
+                                            <select name="section" value={state.advancedFilters.section} onChange={handleAdvancedFilterChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold focus:border-teal-500 outline-none">
                                                 <option value="">All Sections</option>
                                                 <option value="A">Section A</option>
                                                 <option value="B">Section B</option>
@@ -407,24 +402,24 @@ export function TeacherAssignments() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-                        <button onClick={() => setDateSortDesc(!dateSortDesc)} className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm font-medium hover:border-teal-400 transition-all shadow-sm group">
+                        <button onClick={() => setState(prev => ({ ...prev, dateSortDesc: !prev.dateSortDesc }))} className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm font-medium hover:border-teal-400 transition-all shadow-sm group">
                             <span className="text-slate-600">Date</span>
-                            <ArrowDown className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${dateSortDesc ? '' : 'rotate-180'}`} />
+                            <ArrowDown className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${state.dateSortDesc ? '' : 'rotate-180'}`} />
                         </button>
                         
                         <div className="relative min-w-55" ref={subjectRef}>
-                            <button onClick={() => setIsSubjectOpen(!isSubjectOpen)} className="w-full flex items-center justify-between gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm font-medium hover:border-teal-400 transition-all shadow-sm">
-                                <span>{selectedSubject}</span>
-                                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isSubjectOpen ? 'rotate-180' : ''}`} />
+                            <button onClick={() => setState(prev => ({ ...prev, isSubjectOpen: !prev.isSubjectOpen }))} className="w-full flex items-center justify-between gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm font-medium hover:border-teal-400 transition-all shadow-sm">
+                                <span>{state.selectedSubject}</span>
+                                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${state.isSubjectOpen ? 'rotate-180' : ''}`} />
                             </button>
                             
-                            {isSubjectOpen && (
+                            {state.isSubjectOpen && (
                                 <div className="absolute left-0 top-full mt-2 w-full bg-white border border-slate-200 rounded-xl shadow-lg z-50 py-1">
                                     {['All Subjects', 'Principles of Programming Languages', 'Data Structures & Algorithms', 'Computer Networks', 'Machine Learning', 'Database Management Systems', 'Operating Systems'].map(sub => (
                                         <button 
                                             key={sub}
                                             onClick={() => handleSubjectSelect(sub)} 
-                                            className={`w-full text-left px-4 py-2 text-sm hover:bg-teal-50 transition-colors ${selectedSubject === sub ? 'font-bold text-teal-700 bg-teal-50/50' : 'text-slate-700'}`}
+                                            className={`w-full text-left px-4 py-2 text-sm hover:bg-teal-50 transition-colors ${state.selectedSubject === sub ? 'font-bold text-teal-700 bg-teal-50/50' : 'text-slate-700'}`}
                                         >
                                             {sub}
                                         </button>
@@ -502,10 +497,13 @@ export function TeacherAssignments() {
                             <p className="text-sm text-slate-500 font-medium">Try adjusting your search or filter criteria.</p>
                             <button 
                                 onClick={() => {
-                                    setSearchQuery('');
-                                    setSelectedSubject('All Subjects');
-                                    setAdvancedFilters({ course: '', batch: '', semester: '', branch: '', section: '' });
-                                    setActiveTab('all');
+                                    setState(prev => ({
+                                        ...prev,
+                                        searchQuery: '',
+                                        selectedSubject: 'All Subjects',
+                                        advancedFilters: { course: '', batch: '', semester: '', branch: '', section: '' },
+                                        activeTab: 'all'
+                                    }));
                                 }}
                                 className="mt-6 px-5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-bold transition-colors"
                             >

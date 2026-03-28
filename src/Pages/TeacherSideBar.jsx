@@ -14,21 +14,24 @@ export function TeacherSidebar({
     handleMouseEnter,
     handleMouseLeave
 }) {
-    const defaultDropdowns = {
-        profile: true,
-        academic: true,
-        support: true,
-        announcements: true,
-        requests: true,
-        services: true
-    };
-
-    const [openDropdowns, setOpenDropdowns] = useState(defaultDropdowns);
+    const [state, setState] = useState({
+        openDropdowns: {
+            profile: true,
+            academic: true,
+            support: true,
+            announcements: true,
+            requests: true,
+            services: true
+        }
+    });
 
     function handleDropdownClick(dropdownName) {
-        setOpenDropdowns(prev => ({
+        setState(prev => ({
             ...prev,
-            [dropdownName]: !prev[dropdownName]
+            openDropdowns: {
+                ...prev.openDropdowns,
+                [dropdownName]: !prev.openDropdowns[dropdownName]
+            }
         }));
     }
 
@@ -190,11 +193,11 @@ export function TeacherSidebar({
                                 <UserCircle className="w-5 h-5 shrink-0 text-indigo-300 drop-shadow-md stroke-[2.5] transition-transform duration-300 group-hover:scale-110" />
                                 <span className="hidden group-[.sidebar-collapsed]/sidebar:block text-[10px] text-center mt-1 px-1 opacity-80">Profile</span>
                             </div>
-                            <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide">Profile</span>
+                            <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide ">Profile</span>
                         </div>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${openDropdowns.profile ? "rotate-180" : "rotate-0"}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${state.openDropdowns.profile ? "rotate-180" : "rotate-0"}`} />
                     </button>
-                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${openDropdowns.profile ? "flex mb-2" : "hidden"}`}>
+                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${state.openDropdowns.profile ? "flex mb-2" : "hidden"}`}>
                         <a href="#" onClick={(e) => handleLinkClick(e, "my-profile")} className={getSubMenuLinkClass("my-profile")}>
                             <User className="w-4 h-4 text-indigo-300" />
                             <span className="nav-text font-medium text-sm whitespace-nowrap">My Profile</span>
@@ -214,11 +217,11 @@ export function TeacherSidebar({
                                 <GraduationCap className="w-5 h-5 shrink-0 text-emerald-300 drop-shadow-md stroke-[2.5] transition-transform duration-300 group-hover:scale-110" />
                                 <span className="hidden group-[.sidebar-collapsed]/sidebar:block text-[10px] text-center mt-1 px-1 opacity-80">Acad.</span>
                             </div>
-                            <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide">Academic Management</span>
+                            <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide ">Academic Management</span>
                         </div>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${openDropdowns.academic ? "rotate-180" : "rotate-0"}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${state.openDropdowns.academic ? "rotate-180" : "rotate-0"}`} />
                     </button>
-                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${openDropdowns.academic ? "flex mb-2" : "hidden"}`}>
+                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${state.openDropdowns.academic ? "flex mb-2" : "hidden"}`}>
                         <a href="#" onClick={(e) => handleLinkClick(e, "academic-overview")} className={getSubMenuLinkClass("academic-overview")}>
                             <BookOpen className="w-4 h-4 text-emerald-300" />
                             <span className="nav-text font-medium text-sm whitespace-nowrap">Academic Overview</span>
@@ -256,9 +259,9 @@ export function TeacherSidebar({
                             </div>
                             <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide">Student Support</span>
                         </div>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${openDropdowns.support ? "rotate-180" : "rotate-0"}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${state.openDropdowns.support ? "rotate-180" : "rotate-0"}`} />
                     </button>
-                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${openDropdowns.support ? "flex mb-2" : "hidden"}`}>
+                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${state.openDropdowns.support ? "flex mb-2" : "hidden"}`}>
                         <a href="#" onClick={(e) => handleLinkClick(e, "mentorship")} className={getSubMenuLinkClass("mentorship")}>
                             <Heart className="w-4 h-4 text-rose-300" />
                             <span className="nav-text font-medium text-sm whitespace-nowrap">Student Mentorship</span>
@@ -280,9 +283,9 @@ export function TeacherSidebar({
                             </div>
                             <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide">Announcements</span>
                         </div>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${openDropdowns.announcements ? "rotate-180" : "rotate-0"}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${state.openDropdowns.announcements ? "rotate-180" : "rotate-0"}`} />
                     </button>
-                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${openDropdowns.announcements ? "flex mb-2" : "hidden"}`}>
+                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${state.openDropdowns.announcements ? "flex mb-2" : "hidden"}`}>
                         <a href="#" onClick={(e) => handleLinkClick(e, "teacher-circulars")} className={getSubMenuLinkClass("teacher-circulars")}>
                             <Bell className="w-4 h-4 text-amber-300" />
                             <span className="nav-text font-medium text-sm whitespace-nowrap">Circulars & Notifications</span>
@@ -312,9 +315,9 @@ export function TeacherSidebar({
                             </div>
                             <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide">Requests</span>
                         </div>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${openDropdowns.requests ? "rotate-180" : "rotate-0"}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${state.openDropdowns.requests ? "rotate-180" : "rotate-0"}`} />
                     </button>
-                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${openDropdowns.requests ? "flex mb-2" : "hidden"}`}>
+                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${state.openDropdowns.requests ? "flex mb-2" : "hidden"}`}>
                         <a href="#" onClick={(e) => handleLinkClick(e, "request-access")} className={getSubMenuLinkClass("request-access")}>
                             <ShieldCheck className="w-4 h-4 text-pink-300" />
                             <span className="nav-text font-medium text-md whitespace-nowrap">Request Access</span>
@@ -340,9 +343,9 @@ export function TeacherSidebar({
                             </div>
                             <span className="nav-text group-[.sidebar-collapsed]/sidebar:hidden font-medium text-sm tracking-wide">Staff Services</span>
                         </div>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${openDropdowns.services ? "rotate-180" : "rotate-0"}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 group-[.sidebar-collapsed]/sidebar:hidden chevron-icon mr-4 ${state.openDropdowns.services ? "rotate-180" : "rotate-0"}`} />
                     </button>
-                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${openDropdowns.services ? "flex mb-2" : "hidden"}`}>
+                    <div className={`dropdown-menu flex-col gap-1 overflow-hidden transition-all duration-300 group-[.sidebar-collapsed]/sidebar:hidden! pl-6 ${state.openDropdowns.services ? "flex mb-2" : "hidden"}`}>
                         <a href="#" onClick={(e) => handleLinkClick(e, "salary-payroll")} className={getSubMenuLinkClass("salary-payroll")}>
                             <Wallet className="w-4 h-4 text-yellow-300" />
                             <span className="nav-text font-medium text-sm whitespace-nowrap">Salary & Payroll</span>

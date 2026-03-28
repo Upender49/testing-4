@@ -7,7 +7,6 @@ export function TeacherHeader({
     handleMouseLeave
 }) {
 
-    // --- HANDLERS ---
     function handleImageError(e) {
         e.currentTarget.src = 'https://ui-avatars.com/api/?name=CVR&background=0D8ABC&color=fff';
     }
@@ -26,9 +25,7 @@ export function TeacherHeader({
 
     return (
         <header className="bg-white shadow-sm h-16 flex items-center justify-between px-4 lg:px-6 shrink-0 z-40 border-b border-gray-200">
-            {/* Left Side: Logos and Toggle */}
             <div className="flex items-center gap-3 sm:gap-6">
-                {/* Hamburger Toggle & Logo Container */}
                 <div id="hamburger-container" className="flex items-center shrink-0 transition-all duration-300 border-r border-gray-200 pr-4 sm:pr-6 gap-3 sm:gap-4">
                     <button
                         onClick={onToggleSidebar}
@@ -37,7 +34,6 @@ export function TeacherHeader({
                         <Menu className="w-5 h-5 stroke-[2.5]" />
                     </button>
 
-                    {/* EduCore Logo */}
                     <div id="educore-logo" className="flex items-center gap-2 shrink-0 transition-all duration-300">
                         <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-sm">
                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -48,7 +44,6 @@ export function TeacherHeader({
                     </div>
                 </div>
 
-                {/* College Logo and Name */}
                 <div id="college-info" className="flex items-center gap-3 pl-2 sm:pl-0">
                     <div className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
                         <img src="cvr_logo.png" alt="CVR" onError={handleImageError} className="w-full h-full object-contain p-1" />
@@ -57,9 +52,7 @@ export function TeacherHeader({
                 </div>
             </div>
 
-            {/* Right Side: Actions */}
             <div className="flex items-center gap-2 sm:gap-4">
-                {/* Messages */}
                 <button
                     onMouseEnter={onMessagesEnter}
                     onMouseLeave={handleMouseLeave}
@@ -69,7 +62,6 @@ export function TeacherHeader({
                     <span className="absolute top-1.5 right-1.5 flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 border-2 border-white rounded-full">0</span>
                 </button>
 
-                {/* Notifications */}
                 <button
                     onMouseEnter={onNotificationsEnter}
                     onMouseLeave={handleMouseLeave}
@@ -79,7 +71,6 @@ export function TeacherHeader({
                     <span className="absolute top-1.5 right-1.5 flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 border-2 border-white rounded-full">1</span>
                 </button>
 
-                {/* User Profile Thumbnail */}
                 <div
                     onMouseEnter={onProfileEnter}
                     onMouseLeave={handleMouseLeave}

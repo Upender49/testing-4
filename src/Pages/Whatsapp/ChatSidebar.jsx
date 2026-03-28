@@ -2,23 +2,28 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Search, Users, CheckCheck, FileText, Video as VideoIcon, ChevronDown, Heart, Bookmark, Eraser, Trash2 } from 'lucide-react';
 
 export function ChatSidebar({ chats, activeChatId, onSelectChat, onToggleFavorite, onToggleImportant, onClearChat, onDeleteChat }) {
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('All');
-  const [openDropdown, setOpenDropdown] = useState(null); 
+  const [state, setState] = useState({
+    search: '',
+    filter: 'All',
+    openDropdown: null
+  });
+  
   const dropdownRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setOpenDropdown(null);
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setState(prev => ({ ...prev, openDropdown: null }));
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const filteredChats = chats.filter(chat => {
-    const matchesSearch = chat.name.toLowerCase().includes(search.toLowerCase());
-    if (filter === 'Favorites') return matchesSearch && chat.isFavorite;
-    if (filter === 'Important') return matchesSearch && chat.isImportant;
+    const matchesSearch = chat.name.toLowerCase().includes(state.search.toLowerCase());
+    if (state.filter === 'Favorites') return matchesSearch && chat.isFavorite;
+    if (state.filter === 'Important') return matchesSearch && chat.isImportant;
     return matchesSearch;
   });
 
@@ -32,13 +37,13 @@ export function ChatSidebar({ chats, activeChatId, onSelectChat, onToggleFavorit
       <div className="px-3 pb-2 pt-3 bg-[#ffffff] shrink-0">
         <div className="flex items-center rounded-lg bg-[#f1f5f9] px-3 py-1.5 border border-[#e2e8f0] transition-all duration-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500">
           <Search className="h-4 w-4 text-[#94a3b8]" />
-          <input type="text" placeholder="Search or start a new chat" value={search} onChange={(e) => setSearch(e.target.value)} className="ml-3 w-full bg-transparent text-[13px] text-[#1e293b] outline-none placeholder:text-[#94a3b8]"/>
+          <input type="text" placeholder="Search or start a new chat" value={state.search} onChange={(e) => setState(prev => ({ ...prev, search: e.target.value }))} className="ml-3 w-full bg-transparent text-[13px] text-[#1e293b] outline-none placeholder:text-[#94a3b8]"/>
         </div>
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto px-4 py-2 no-scrollbar bg-[#f8fafc] border-b border-[#e2e8f0] shrink-0">
         {['All', 'Favorites', 'Important'].map(f => (
-          <div key={f} onClick={() => setFilter(f)} className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all duration-300 border ${filter === f ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-[#64748b] border-[#e2e8f0] hover:bg-[#f1f5f9]'}`}>
+          <div key={f} onClick={() => setState(prev => ({ ...prev, filter: f }))} className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium cursor-pointer transition-all duration-300 border ${state.filter === f ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-[#64748b] border-[#e2e8f0] hover:bg-[#f1f5f9]'}`}>
             {f}
           </div>
         ))}
@@ -74,7 +79,7 @@ export function ChatSidebar({ chats, activeChatId, onSelectChat, onToggleFavorit
                   {chat.unread > 0 && <span className="bg-brand-600 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-5 text-center">{chat.unread}</span>}
                   
                   <button 
-                    onClick={(e) => { e.stopPropagation(); setOpenDropdown(openDropdown === chat.id ? null : chat.id); }} 
+                    onClick={(e) => { e.stopPropagation(); setState(prev => ({ ...prev, openDropdown: prev.openDropdown === chat.id ? null : chat.id })); }} 
                     className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:text-blue-600 text-slate-400 outline-none"
                   >
                     <ChevronDown className="h-5 w-5" />
@@ -83,19 +88,19 @@ export function ChatSidebar({ chats, activeChatId, onSelectChat, onToggleFavorit
               </div>
             </div>
 
-            {openDropdown === chat.id && (
+            {state.openDropdown === chat.id && (
               <div ref={dropdownRef} className="absolute right-4 top-10 bg-white rounded-lg shadow-xl z-50 w-48 py-1 border border-slate-200 animate-[fadeIn_0.1s_ease-out]">
-                <button onClick={(e) => { e.stopPropagation(); onToggleFavorite(chat.id); setOpenDropdown(null); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 text-[14px]">
+                <button onClick={(e) => { e.stopPropagation(); onToggleFavorite(chat.id); setState(prev => ({ ...prev, openDropdown: null })); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 text-[14px]">
                   <Heart className={`w-4 h-4 ${chat.isFavorite ? 'fill-blue-500 text-blue-500' : 'text-slate-400'}`} /> Favorite
                 </button>
-                <button onClick={(e) => { e.stopPropagation(); onToggleImportant(chat.id); setOpenDropdown(null); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 text-[14px]">
+                <button onClick={(e) => { e.stopPropagation(); onToggleImportant(chat.id); setState(prev => ({ ...prev, openDropdown: null })); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-slate-50 text-slate-700 text-[14px]">
                   <Bookmark className={`w-4 h-4 ${chat.isImportant ? 'fill-blue-500 text-blue-500' : 'text-slate-400'}`} /> Important
                 </button>
                 <div className="h-px bg-slate-100 my-1"></div>
-                <button onClick={(e) => { e.stopPropagation(); onClearChat(chat.id); setOpenDropdown(null); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-red-50 text-red-600 text-[14px]">
+                <button onClick={(e) => { e.stopPropagation(); onClearChat(chat.id); setState(prev => ({ ...prev, openDropdown: null })); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-red-50 text-red-600 text-[14px]">
                   <Eraser className="w-4 h-4 text-red-400" /> Clear Chat
                 </button>
-                <button onClick={(e) => { e.stopPropagation(); onDeleteChat(chat.id); setOpenDropdown(null); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-red-50 text-red-600 text-[14px]">
+                <button onClick={(e) => { e.stopPropagation(); onDeleteChat(chat.id); setState(prev => ({ ...prev, openDropdown: null })); }} className="flex w-full items-center gap-3 px-4 py-2 hover:bg-red-50 text-red-600 text-[14px]">
                   <Trash2 className="w-4 h-4 text-red-400" /> Delete Chat
                 </button>
               </div>

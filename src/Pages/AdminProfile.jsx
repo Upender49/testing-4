@@ -2,90 +2,99 @@ import { useState } from "react";
 import { Camera, Settings, MessageSquareText, Activity, LogOut, ChevronDown } from "lucide-react";
 
 export function AdminProfile() {
-    const defaultAccordionState = {
-        personal: true,
-        admin: true,
-        contact: true,
-        address: true
-    };
-    
-    const [accordionState, setAccordionState] = useState(defaultAccordionState);
-
-    const defaultAdminData = {
-        "_id": "65f0a008c3d4e5f600000801",
-        "first_name": "Rajesh",
-        "last_name": "Kumar",
-        "date_of_birth": "1982-05-14T00:00:00.000Z",
-        "roll_no": "ADM-001",
-        "password": "$2b$10$hashedpassworddummy123",
-        "gender": "male",
-        "dept": "Administration",
-        "college_email": "rajesh.k@college.edu",
-        "personal_email": "rajesh.kumar82@gmail.com",
-        "phone_number": "+91-9876543210",
-        "profile": "65f0a006c3d4e5f600000601",
-        "position": "office",
-        "room_no": "A-101",
-        "block": "Main Block",
-        "uploads": {
-            "_id": "65f0a006c3d4e5f600000603",
-            "file_name": "admin_profile_priya_s.png",
-            "file_url": "https://storage.college.edu/uploads/admin_profile_priya_s.png",
-            "file_size": "2.4MB",
-            "original_name": "priya_headshot_2023.png",
-            "format": ".png",
-            "college": "65f0a005c3d4e5f600000501",
-            "user_type": "Admin",
-            "user_id": "65f0a008c3d4e5f600000802",
-            "createdAt": "2023-01-15T11:35:00.000Z",
-            "updatedAt": "2023-01-15T11:35:00.000Z"
+    const [state, setState] = useState({
+        accordion: {
+            personal: true,
+            admin: true,
+            contact: true,
+            address: true
         },
-        "college": "65f0a005c3d4e5f600000501",
-        "attendance": [
-            {
-                "date": "2023-10-01T09:00:00.000Z",
-                "status": "present"
-            }
-        ],
-        "ai_chat": [
-            "65f0a007c3d4e5f600000701"
-        ],
-        "joining": "2015-06-01T00:00:00.000Z",
-        "status": "active",
-        "salary": "75000",
-        "paying": [
-            {
-                "year": "2023",
-                "month": "September",
-                "status": "paid"
-            }
-        ],
-        "address_line_1": "12/A Green Park Avenue",
-        "address_line_2": "Near City Center",
-        "createdAt": "2023-01-10T10:00:00.000Z",
-        "updatedAt": "2023-10-01T10:00:00.000Z"
-    };
-
-    const [admindata, setAdminData] = useState(defaultAdminData);
+        admindata: {
+            "_id": "65f0a008c3d4e5f600000801",
+            "first_name": "Rajesh",
+            "last_name": "Kumar",
+            "date_of_birth": "1982-05-14T00:00:00.000Z",
+            "roll_no": "ADM-001",
+            "password": "$2b$10$hashedpassworddummy123",
+            "gender": "male",
+            "dept": "Administration",
+            "college_email": "rajesh.k@college.edu",
+            "personal_email": "rajesh.kumar82@gmail.com",
+            "phone_number": "+91-9876543210",
+            "profile": "65f0a006c3d4e5f600000601",
+            "position": "office",
+            "room_no": "A-101",
+            "block": "Main Block",
+            "uploads": {
+                "_id": "65f0a006c3d4e5f600000603",
+                "file_name": "admin_profile_priya_s.png",
+                "file_url": "https://storage.college.edu/uploads/admin_profile_priya_s.png",
+                "file_size": "2.4MB",
+                "original_name": "priya_headshot_2023.png",
+                "format": ".png",
+                "college": "65f0a005c3d4e5f600000501",
+                "user_type": "Admin",
+                "user_id": "65f0a008c3d4e5f600000802",
+                "createdAt": "2023-01-15T11:35:00.000Z",
+                "updatedAt": "2023-01-15T11:35:00.000Z"
+            },
+            "college": "65f0a005c3d4e5f600000501",
+            "attendance": [
+                {
+                    "date": "2023-10-01T09:00:00.000Z",
+                    "status": "present"
+                }
+            ],
+            "ai_chat": [
+                "65f0a007c3d4e5f600000701"
+            ],
+            "joining": "2015-06-01T00:00:00.000Z",
+            "status": "active",
+            "salary": "75000",
+            "paying": [
+                {
+                    "year": "2023",
+                    "month": "September",
+                    "status": "paid"
+                }
+            ],
+            "address_line_1": "12/A Green Park Avenue",
+            "address_line_2": "Near City Center",
+            "createdAt": "2023-01-10T10:00:00.000Z",
+            "updatedAt": "2023-10-01T10:00:00.000Z"
+        }
+    });
 
     function formatDate(isoString) {
         return new Date(isoString).toISOString().split('T')[0];
     }
 
     function togglePersonalSection() {
-        setAccordionState(prev => ({ ...prev, personal: !prev.personal }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, personal: !prev.accordion.personal }
+        }));
     }
 
     function toggleAdminSection() {
-        setAccordionState(prev => ({ ...prev, admin: !prev.admin }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, admin: !prev.accordion.admin }
+        }));
     }
 
     function toggleContactSection() {
-        setAccordionState(prev => ({ ...prev, contact: !prev.contact }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, contact: !prev.accordion.contact }
+        }));
     }
 
     function toggleAddressSection() {
-        setAccordionState(prev => ({ ...prev, address: !prev.address }));
+        setState(prev => ({
+            ...prev,
+            accordion: { ...prev.accordion, address: !prev.accordion.address }
+        }));
     }
 
     return (
@@ -106,7 +115,7 @@ export function AdminProfile() {
 
                         <div className="flex flex-col items-center md:items-start group/avatar">
                             <div className="w-40 h-40 rounded-full bg-white p-1 shadow-2xl transition-transform duration-500 group-hover/avatar:scale-105 ring-[6px] ring-white relative">
-                                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${admindata.first_name}&backgroundColor=b6e3f4`} alt="Photo" className="w-full h-full rounded-full object-cover" />
+                                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${state.admindata.first_name}&backgroundColor=b6e3f4`} alt="Photo" className="w-full h-full rounded-full object-cover" />
                                 <div className="absolute bottom-0 right-3 w-8 h-8 bg-emerald-500 rounded-full border-4 border-white flex items-center justify-center shadow-lg">
                                     <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
                                 </div>
@@ -136,10 +145,10 @@ export function AdminProfile() {
                         </div>
 
                         <div className="flex flex-col gap-2 mt-4 text-center md:text-left">
-                            <h1 className="font-heading font-extrabold text-3xl text-gray-800 tracking-tight leading-none">{admindata.first_name} {admindata.last_name}</h1>
+                            <h1 className="font-heading font-extrabold text-3xl text-gray-800 tracking-tight leading-none">{state.admindata.first_name} {state.admindata.last_name}</h1>
                             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                                <span className="text-green-600 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-green-50 rounded-full border border-green-100 shadow-sm">{admindata.dept}</span>
-                                <span className="text-cyan-600 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-cyan-50 rounded-full border border-cyan-100 shadow-sm">{admindata.roll_no}</span>
+                                <span className="text-green-600 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-green-50 rounded-full border border-green-100 shadow-sm">{state.admindata.dept}</span>
+                                <span className="text-cyan-600 text-[10px] font-bold tracking-widest uppercase py-0.5 px-3 bg-cyan-50 rounded-full border border-cyan-100 shadow-sm">{state.admindata.roll_no}</span>
                             </div>
                         </div>
                     </div>
@@ -152,27 +161,27 @@ export function AdminProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Personal Information</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.personal ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.personal ? 'rotate-180' : ''}`} />
                         </button>
-                        {accordionState.personal && (
+                        {state.accordion.personal && (
                             <div className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">First Name</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.first_name}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.first_name}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">Last Name</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.last_name}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.last_name}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">Date of Birth</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{formatDate(admindata.date_of_birth)}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{formatDate(state.admindata.date_of_birth)}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1 opacity-60">Gender</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.gender}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.gender}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -185,27 +194,27 @@ export function AdminProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Administrative Details</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.admin ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.admin ? 'rotate-180' : ''}`} />
                         </button>
-                        {accordionState.admin && (
+                        {state.accordion.admin && (
                             <div className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Admin ID</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.roll_no}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.roll_no}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Department</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.dept}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.dept}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Designation</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.position === "office" ? "Office Administrator" : admindata.position}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.position === "office" ? "Office Administrator" : state.admindata.position}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Position Type</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.position}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.position}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Access Level</p>
@@ -213,7 +222,7 @@ export function AdminProfile() {
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1 opacity-60">Joining Date</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{formatDate(admindata.joining)}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{formatDate(state.admindata.joining)}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -226,23 +235,23 @@ export function AdminProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Contact Details</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.contact ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.contact ? 'rotate-180' : ''}`} />
                         </button>
-                        {accordionState.contact && (
+                        {state.accordion.contact && (
                             <div className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-violet-600 uppercase tracking-widest mb-1 opacity-60">Contact Number</p>
-                                            <p className="text-gray-900 font-semibold text-sm leading-none">{admindata.phone_number}</p>
+                                            <p className="text-gray-900 font-semibold text-sm leading-none">{state.admindata.phone_number}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-violet-600 uppercase tracking-widest mb-1 opacity-60">Official Email</p>
-                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{admindata.college_email}</p>
+                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{state.admindata.college_email}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-violet-600 uppercase tracking-widest mb-1 opacity-60">Personal Email</p>
-                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{admindata.personal_email}</p>
+                                            <p className="text-gray-900 font-semibold text-sm lowercase leading-none">{state.admindata.personal_email}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -255,27 +264,27 @@ export function AdminProfile() {
                             <div className="flex items-center gap-3">
                                 <h2 className="text-lg font-heading font-bold text-gray-800">Address & Location</h2>
                             </div>
-                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${accordionState.address ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${state.accordion.address ? 'rotate-180' : ''}`} />
                         </button>
-                        {accordionState.address && (
+                        {state.accordion.address && (
                             <div className="transition-all duration-300">
                                 <div className="p-6 pt-0">
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Block</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.block}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.block}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Room No</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.room_no}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.room_no}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Address Line 1</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.address_line_1}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.address_line_1}</p>
                                         </div>
                                         <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200/60 hover:shadow-md transition-shadow duration-300 lg:col-span-2">
                                             <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1 opacity-60">Address Line 2 (City/State/Pin)</p>
-                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{admindata.address_line_2}</p>
+                                            <p className="text-gray-900 font-semibold text-sm uppercase leading-none">{state.admindata.address_line_2}</p>
                                         </div>
                                     </div>
                                 </div>

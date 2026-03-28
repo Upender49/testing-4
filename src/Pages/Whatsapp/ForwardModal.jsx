@@ -2,15 +2,20 @@ import React, { useState } from 'react';
 import { X, Search, Send } from 'lucide-react';
 
 export function ForwardModal({ chats, onClose, onForward }) {
-  const [search, setSearch] = useState('');
-  const [selectedChats, setSelectedChats] = useState([]); 
+  const [state, setState] = useState({
+    search: '',
+    selectedChats: []
+  });
   
-  const filteredChats = chats.filter(c => c.name.toLowerCase().includes(search.toLowerCase()));
+  const filteredChats = chats.filter(c => c.name.toLowerCase().includes(state.search.toLowerCase()));
 
   const toggleSelection = (id) => {
-    setSelectedChats(prev => 
-      prev.includes(id) ? prev.filter(chatId => chatId !== id) : [...prev, id]
-    );
+    setState(prev => ({
+      ...prev,
+      selectedChats: prev.selectedChats.includes(id) 
+        ? prev.selectedChats.filter(chatId => chatId !== id) 
+        : [...prev.selectedChats, id]
+    }));
   };
 
   return (
@@ -28,8 +33,8 @@ export function ForwardModal({ chats, onClose, onForward }) {
             <input 
               type="text" 
               placeholder="Search chats..." 
-              value={search} 
-              onChange={e => setSearch(e.target.value)} 
+              value={state.search} 
+              onChange={e => setState(prev => ({ ...prev, search: e.target.value }))} 
               className="ml-2 flex-1 outline-none text-sm text-slate-700 bg-transparent"
             />
           </div>
@@ -44,7 +49,7 @@ export function ForwardModal({ chats, onClose, onForward }) {
             >
               <input 
                 type="checkbox" 
-                checked={selectedChats.includes(chat.id)} 
+                checked={state.selectedChats.includes(chat.id)} 
                 readOnly 
                 className="w-4 h-4 text-blue-600 rounded border-slate-300 cursor-pointer"
               />
@@ -57,12 +62,12 @@ export function ForwardModal({ chats, onClose, onForward }) {
 
         <div className="p-4 border-t border-slate-100 bg-slate-50 rounded-b-xl flex items-center justify-between">
           <span className="text-sm font-medium text-slate-500">
-            {selectedChats.length} {selectedChats.length === 1 ? 'chat' : 'chats'} selected
+            {state.selectedChats.length} {state.selectedChats.length === 1 ? 'chat' : 'chats'} selected
           </span>
           <button 
-            disabled={selectedChats.length === 0}
-            onClick={() => onForward(selectedChats)}
-            className={`flex items-center gap-2 px-5 py-2 rounded-lg font-medium transition-colors ${selectedChats.length > 0 ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
+            disabled={state.selectedChats.length === 0}
+            onClick={() => onForward(state.selectedChats)}
+            className={`flex items-center gap-2 px-5 py-2 rounded-lg font-medium transition-colors ${state.selectedChats.length > 0 ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
           >
             <Send className="w-4 h-4" /> Send
           </button>
