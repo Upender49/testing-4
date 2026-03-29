@@ -1,5 +1,5 @@
 import { Login } from "./Pages/Login";
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { LoginOtp } from "./Pages/LoginOtp";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -17,98 +17,140 @@ import { TeacherSidebar } from "./Pages/TeacherSideBar";
 import { AdminSidebar } from "./Pages/AdminSideBar";
 import { StudentDashboard } from "./Pages/StudentDashboard";
 import { TeacherDashboard } from "./Pages/TeacherDashboard";
-import {AdminDashboard} from "./Pages/AdminDashboard";
+import { AdminDashboard } from "./Pages/AdminDashboard";
 import { EventRegistration } from "./Pages/EventRegistration";
-import { AssignStudents} from "./Pages/AssignStudents";
+import { AssignStudents } from "./Pages/AssignStudents";
 import { CreateAssignment } from "./Pages/CreateAssignment";
 import { TeacherAssignments } from "./Pages/TeacherAssignments";
-import {MainApp} from "./Pages/Whatsapp/MainApp";
+import { MainApp } from "./Pages/Whatsapp/MainApp";
+import {UploadResultsAdmin} from "./Pages/UploadResultsAdmin";
+import { TimetableUpload } from "./Pages/TimetableUpload";
+import { ExternalResults } from "./Pages/ExternalResults";
+import InternalResults from "./Pages/InternalResults";
+import { Results } from "./Pages/Results";
 function App() {
   const router = createBrowserRouter([
     {
-      path: '/loginpage',
-      element: <Login />
+      path: "/loginpage",
+      element: <Login />,
     },
     {
-      path: '/loginpage/otp',
-      element: <LoginOtp />
-    }, {
-      path: '/header',
-      element: <Header />
-    }, {
-      path: '/footer',
-      element: <Footer />
-    }, {
-      path: '/collegelist',
-      element: <Colleges />
+      path: "/loginpage/otp",
+      element: <LoginOtp />,
+    },
+    {
+      path: "/header",
+      element: <Header />,
+    },
+    {
+      path: "/footer",
+      element: <Footer />,
+    },
+    {
+      path: "/collegelist",
+      element: <Colleges />,
+    },
+    {
+      path: "/aboutus",
+      element: <AboutUs />,
+    },
+    {
+      path: "/contactus",
+      element: <ContactUs />,
+    },
+    {
+      path: "/services",
+      element: <Services />,
+    },
+    {
+      path: "/home",
+      element: <Home />,
+    },
+    {
+      path: "/studentprofile",
+      element: <StudentProfile />,
+    },
+    {
+      path: "/teacherprofile",
+      element: <TeacherProfile />,
+    },
+    {
+      path: "/adminprofile",
+      element: <AdminProfile />,
+    },
+    {
+      path: "/studentsidebar",
+      element: <StudentSidebar />,
+    },
+    {
+      path: "/teachersidebar",
+      element: <TeacherSidebar />,
+    },
+    {
+      path: "/adminsidebar",
+      element: <AdminSidebar />,
+    },
+    {
+      path: "/assignments",
+      element: <Assignments />,
+    },
+    {
+      path: "/studentdashboard",
+      element: <StudentDashboard />,
+    },
+    {
+      path: "/teacherdashboard",
+      element: <TeacherDashboard />,
+    },
+    {
+      path: "/admindashboard",
+      element: <AdminDashboard />,
+    },
+    {
+      path: "/eventregistration",
+      element: <EventRegistration />,
+    },
+    {
+      path: "/assignstudents",
+      element: <AssignStudents />,
+    },
+    {
+      path: "/createassignment",
+      element: <CreateAssignment />,
+    },
+    {
+      path: "/teacherassignments",
+      element: <TeacherAssignments />,
+    },
+    {
+      path: "/mainapp",
+      element: <MainApp />,
+    },
+    {
+      path: "/uploadresultsadmin",
+      element: <UploadResultsAdmin />,
+    },
+    {
+      path : "/timetableupload",
+      element : <TimetableUpload/>
+    },
+    {
+      path : "/externalresults",
+      element : <ExternalResults/>
+    },
+    {
+      path : "/internalresults",
+      element : <InternalResults/>
+    },{
+      path : "results",
+      element : <Results/>
     }
-    , {
-      path: '/aboutus',
-      element: <AboutUs />
-    }, {
-      path: '/contactus',
-      element: <ContactUs />
-    }, {
-      path: '/services',
-      element: <Services />
-    }, {
-      path: '/home',
-      element: <Home />
-    }, {
-      path: '/studentprofile',
-      element: <StudentProfile />
-    }, {
-      path: '/teacherprofile',
-      element: <TeacherProfile />
-    }, {
-      path: '/adminprofile',
-      element: <AdminProfile />
-    },
-    {
-      path: '/studentsidebar',
-      element: <StudentSidebar />
-    },
-    {
-      path: '/teachersidebar',
-      element: <TeacherSidebar />
-    }, {
-      path: '/adminsidebar',
-      element: <AdminSidebar />
-    },
-    {
-      path: '/assignments',
-      element: <Assignments />
-    }, {
-      path: '/studentdashboard',
-      element: <StudentDashboard />
-    }, {
-      path: '/teacherdashboard',
-      element: <TeacherDashboard />
-    },{
-      path : '/admindashboard',
-      element : <AdminDashboard/>
-    },{
-      path : '/eventregistration',
-      element : <EventRegistration/>
-    },{
-      path : '/assignstudents',
-      element : <AssignStudents/>
-    },{
-      path : '/createassignment',
-      element : <CreateAssignment/>
-    },{
-      path : '/teacherassignments',
-      element : <TeacherAssignments/>
-    },{
-      path : '/mainapp',
-      element : <MainApp/>
-    }
-  ])
+  ]);
   return (
     <>
       <RouterProvider router={router} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
